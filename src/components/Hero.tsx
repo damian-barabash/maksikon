@@ -16,27 +16,28 @@ export default function Hero({ title, lead, photo = 'hero-lampa', photoAlt, crum
   const t = useT()
   return (
     <section className="hero">
-      <div className="wrap hero__grid">
-        <div className="hero__text">
-          {crumbs}
-          <h1 className="h1">{title}</h1>
-          <p className="hero__lead">{lead}</p>
+      <div className="hero__panel">
+        <div className="hero__bg" aria-hidden="true">
+          <Photo name={photo} alt="" sizes="100vw" priority />
         </div>
-        <div className="hero__form">
-          <div className="card card--form">
-            <EstimateForm title={formTitle} />
+        <div className="wrap hero__grid">
+          <div className="hero__text">
+            {crumbs}
+            <h1 className="h1">{title}</h1>
+            <p className="hero__lead">{lead}</p>
+            <ul className="facts">
+              {(points ?? t.hero.points).map((p) => <li key={p}>{p}</li>)}
+            </ul>
+          </div>
+          <div className="hero__form">
+            <div className="card card--form">
+              <EstimateForm title={formTitle} />
+            </div>
           </div>
         </div>
-        <div className="hero__aside">
-          <ul className="facts">
-            {(points ?? t.hero.points).map((p) => <li key={p}>{p}</li>)}
-          </ul>
-          <figure className="hero__photo">
-            <Photo name={photo} alt={photoAlt ?? t.hero.photoAlt} sizes="(min-width: 1100px) 56vw, (min-width: 720px) 90vw, 92vw" priority />
-            <figcaption className="hero__tag">{t.hero.photoTag}</figcaption>
-          </figure>
-        </div>
+        <span className="hero__tag">{t.hero.photoTag}</span>
       </div>
+      {photoAlt ? <span className="sr-only">{photoAlt}</span> : null}
     </section>
   )
 }

@@ -43,7 +43,7 @@
 .panel .ptable__row { border-bottom-color: var(--line-on-surface); }
 .ptable__name { min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; font-size: 16px; }
 .ptable__note { font-size: 14px; color: var(--muted); }
-.ptable__price { flex: none; max-width: 48%; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; font-size: 16px; }
+.ptable__price { flex: none; max-width: 48%; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--kobalt); white-space: nowrap; font-size: 16px; }
 @media (max-width: 480px) { .ptable__price { white-space: normal; } }
 .pnotes { margin-top: 40px; display: grid; gap: 14px; color: var(--muted); font-size: 16px; }
 .pnotes ul { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }

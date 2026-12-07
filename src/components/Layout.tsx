@@ -123,7 +123,7 @@ function Header() {
             <button className="hdr__lang" onClick={() => setLang(true)} aria-label={`${t.langLabel}: ${t.langName[t.code]}`} aria-haspopup="dialog">
               {t.code.toUpperCase()} <IChevronDown size={14} />
             </button>
-            <motion.button whileTap={tap} className="btn btn--dark btn--sm hdr__cta" onClick={report} aria-label={t.nav.report}>
+            <motion.button whileTap={tap} className="btn btn--primary btn--sm hdr__cta" onClick={report} aria-label={t.nav.report}>
               <span className="btn__txt hdr__ctaL">{t.nav.report}</span>
               <span className="btn__txt hdr__ctaS" aria-hidden="true">{t.nav.reportShort}</span>
             </motion.button>
@@ -216,7 +216,7 @@ function MobileMenu({ open, onClose, onLang }: { open: boolean; onClose: () => v
               </li>
             </ul>
             <div className="mmenu__foot">
-              <motion.button whileTap={tap} className="btn btn--dark btn--lg btn--block" onClick={() => { onClose(); setTimeout(report, 220) }}>
+              <motion.button whileTap={tap} className="btn btn--primary btn--lg btn--block" onClick={() => { onClose(); setTimeout(report, 220) }}>
                 <span className="btn__txt">{t.nav.report}</span>
                 <span className="btn__end" aria-hidden="true"><IArrow size={16} /></span>
               </motion.button>
@@ -304,7 +304,7 @@ function Footer({ band = true }: { band?: boolean }) {
         <div className="wrap">
           <div className="ftr__cta">
             <p className="ftr__claim">{t.cta.title}</p>
-            <motion.button whileTap={tap} className="btn btn--white btn--lg" onClick={report}>
+            <motion.button whileTap={tap} className="btn btn--primary btn--lg" onClick={report}>
               <span className="btn__txt">{t.cta.button}</span>
               <span className="btn__end" aria-hidden="true"><IArrow size={16} /></span>
             </motion.button>

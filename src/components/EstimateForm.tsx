@@ -313,7 +313,7 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
         )}
       </AnimatePresence>
 
-      <Btn type="submit" variant="dark" size="lg" block loading={sending} iconEnd={!sending || undefined}>
+      <Btn type="submit" variant="primary" size="lg" block loading={sending} iconEnd={!sending || undefined}>
         {sending ? f.sending : f.submit}
       </Btn>
       <p className="eform__legal">

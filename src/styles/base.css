@@ -98,7 +98,11 @@ html[lang='ru'] .h2 { font-size: clamp(30px, 3.8vw, 50px); }
 /* ───────────────── layout ───────────────── */
 .wrap { width: 100%; max-width: calc(var(--maxw) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .wrap--narrow { max-width: calc(880px + var(--gutter) * 2); }
-.section { padding-block: var(--section) 0; }
+.section { padding-block: calc(var(--section) * 0.75); margin-inline: 8px; border-radius: var(--r-panel, 24px); }
+.section + .section { margin-top: 8px; }
+/* clear boundaries between blocks: every second section is an inset light panel (Lumora-style) */
+.section:nth-child(even of .section) { background: #f4f4f2; --surface: #ffffff; --surface-2: #f4f4f2; --line: #dcdcd8; }
+@media (min-width: 960px) { .section { margin-inline: 12px; } .section + .section { margin-top: 12px; } }
 .section--tight { padding-top: clamp(48px, 6vw, 80px); }
 .section--top0 { padding-top: clamp(48px, 6vw, 80px); }
 .panel { background: var(--surface); border-radius: var(--r-panel); padding: clamp(28px, 5vw, 72px) clamp(20px, 5vw, 72px); }
@@ -208,3 +212,5 @@ html[lang='ru'] .h2 { font-size: clamp(30px, 3.8vw, 50px); }
 
 /* step-2 request page: focus mode (no tab bar) */
 :root.is-focus { --tabbar: 0px; }
+/* sections already alternate as panels → an inner .panel must not create a second, narrower grey box */
+.section .panel { background: none; padding: 0; border-radius: 0; }
