@@ -63,6 +63,7 @@ const en: Dict = {
     consentPrivacy: 'Privacy Policy',
     consentC: '. My data will only be used to handle this request.',
     consentErr: 'Tick the box so we can accept your request.',
+    legalA: 'By sending the request, you accept the ', legalB: ' and the ', legalC: '.',
     submit: 'Send request',
     sending: 'Sending…',
     free: 'Sending a request is free and non-binding.',

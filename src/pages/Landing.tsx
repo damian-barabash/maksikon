@@ -34,7 +34,7 @@ export default function Landing({ k }: { k: L }) {
           crumbsNode(crumbs),
         ]}
       />
-      <Hero title={c.h1} lead={c.lead} photo={c.photo} photoAlt={c.photoAlt} chips={c.chips} crumbs={<Crumbs items={crumbs} />} formTitle={t.landing.formTitle} />
+      <Hero title={c.h1} lead={c.lead} photo={c.photo} photoAlt={c.photoAlt} crumbs={<Crumbs items={crumbs} />} formTitle={t.landing.formTitle} />
 
       <section className="section section--tight">
         <div className="wrap intro">
@@ -47,13 +47,15 @@ export default function Landing({ k }: { k: L }) {
 
       <Jobs jobs={c.jobs} title={t.landing.jobsTitle} />
 
-      <section className="section section--paper2" aria-labelledby="lp-prices">
+      <section className="section" aria-labelledby="lp-prices">
         <div className="wrap">
+          <div className="panel">
           <SectionHead id="lp-prices" title={t.landing.pricesTitle} lead={t.services.lead} action={<Link className="more" to={P.prices[l]}>{t.landing.allPrices} <IArrow size={18} /></Link>} />
           <div className="plist plist--cols">
             {cats.map((cat) => (
               <PriceTable key={cat.slug} cat={cat} headingLevel="h3" link={<Link className="more" to={catPath(l, cat.slug)}>{t.prices.seeCategory} <IArrow size={16} /></Link>} />
             ))}
+          </div>
           </div>
         </div>
       </section>

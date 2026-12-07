@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useT } from '../i18n'
 import { P } from '../lib/paths'
 import { store } from '../lib/storage'
-import { Btn, spring, useToast } from './ui'
+import { Btn, tween, useToast } from './ui'
 
 type Consent = { v: 1; analytics: boolean; marketing: boolean; at: string }
 const KEY = 'mk.consent'
@@ -60,7 +60,7 @@ export function CookieBanner() {
   return (
     <AnimatePresence>
       {open && (
-        <motion.section className="cookie" role="dialog" aria-label={t.cookies.title} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={spring}>
+        <motion.section className="cookie" role="dialog" aria-label={t.cookies.title} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={tween}>
           <h2 className="cookie__title">{t.cookies.title}</h2>
           <p className="cookie__text">
             {t.cookies.text} <Link to={P.cookies[t.code]}>{t.cookies.policy}</Link>
@@ -97,7 +97,7 @@ function Toggle({ label, desc, on, onChange, disabled, note }: { label: string; 
         <p>{desc}</p>
       </div>
       <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} className={`tgl__sw ${on ? 'is-on' : ''}`} onClick={() => onChange?.(!on)} title={note}>
-        <motion.span className="tgl__knob" layout transition={spring} />
+        <motion.span className="tgl__knob" layout transition={tween} />
       </button>
     </div>
   )

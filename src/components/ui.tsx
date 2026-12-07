@@ -6,27 +6,27 @@ import {
 import { createPortal } from 'react-dom'
 import { Link, type LinkProps } from 'react-router-dom'
 import images from '../data/images.json'
-import { ICheck, IChevronDown, IClose, IInfo, IAlert, IMinus, IPlus, Stripes } from './icons'
+import { IArrow, ICheck, IChevronDown, IClose, IInfo, IAlert, IMinus, IPlus } from './icons'
 
 // ───────────────────────── motion presets ─────────────────────────
-export const spring = { type: 'spring' as const, stiffness: 520, damping: 38, mass: 0.9 }
-export const springSoft = { type: 'spring' as const, stiffness: 320, damping: 34 }
 export const ease = [0.22, 1, 0.36, 1] as const
+/** the one transition used for UI state changes (no bouncy springs) */
+export const tween = { duration: 0.24, ease }
 export const tap = { scale: 0.97 }
 
 // ───────────────────────── buttons ─────────────────────────
 type Variant = 'dark' | 'primary' | 'light' | 'ghost' | 'outline-light'
-type BtnOwn = { variant?: Variant; size?: 'md' | 'lg' | 'sm'; block?: boolean; loading?: boolean; icon?: ReactNode; iconEnd?: ReactNode }
+type BtnOwn = { variant?: Variant; size?: 'md' | 'lg' | 'sm'; block?: boolean; loading?: boolean; icon?: ReactNode; iconEnd?: ReactNode | true }
 const cls = (o: BtnOwn, extra?: string) =>
   ['btn', `btn--${o.variant ?? 'dark'}`, o.size && o.size !== 'md' ? `btn--${o.size}` : '', o.block ? 'btn--block' : '', o.loading ? 'is-loading' : '', extra ?? ''].filter(Boolean).join(' ')
 
 export const Btn = forwardRef<HTMLButtonElement, BtnOwn & HTMLMotionProps<'button'>>(function Btn({ variant, size, block, loading, icon, iconEnd, className, children, disabled, ...rest }, ref) {
   return (
-    <motion.button ref={ref} whileTap={disabled || loading ? undefined : tap} transition={spring} className={cls({ variant, size, block, loading }, className)} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
+    <motion.button ref={ref} whileTap={disabled || loading ? undefined : tap} transition={tween} className={cls({ variant, size, block, loading }, className)} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
       {loading && <span className="btn__load" aria-hidden="true" />}
       {icon && <span className="btn__ico">{icon}</span>}
       <span className="btn__txt">{children as ReactNode}</span>
-      {iconEnd && <span className="btn__ico">{iconEnd}</span>}
+      {iconEnd && <span className="btn__end" aria-hidden="true">{iconEnd === true ? <IArrow size={16} /> : iconEnd}</span>}
     </motion.button>
   )
 })
@@ -35,27 +35,27 @@ export const Btn = forwardRef<HTMLButtonElement, BtnOwn & HTMLMotionProps<'butto
 const MLink = motion.create(Link) as unknown as import('react').ComponentType<Record<string, unknown>>
 export function BtnLink({ variant, size, block, icon, iconEnd, className, children, ...rest }: BtnOwn & LinkProps) {
   return (
-    <MLink whileTap={tap} transition={spring} className={cls({ variant, size, block }, className)} {...rest}>
+    <MLink whileTap={tap} transition={tween} className={cls({ variant, size, block }, className)} {...rest}>
       {icon && <span className="btn__ico">{icon}</span>}
       <span className="btn__txt">{children}</span>
-      {iconEnd && <span className="btn__ico">{iconEnd}</span>}
+      {iconEnd && <span className="btn__end" aria-hidden="true">{iconEnd === true ? <IArrow size={16} /> : iconEnd}</span>}
     </MLink>
   )
 }
 export function BtnA({ variant, size, block, icon, iconEnd, className, children, ...rest }: BtnOwn & HTMLMotionProps<'a'>) {
   return (
-    <motion.a whileTap={tap} transition={spring} className={cls({ variant, size, block }, className)} {...rest}>
+    <motion.a whileTap={tap} transition={tween} className={cls({ variant, size, block }, className)} {...rest}>
       {icon && <span className="btn__ico">{icon}</span>}
       <span className="btn__txt">{children as ReactNode}</span>
-      {iconEnd && <span className="btn__ico">{iconEnd}</span>}
+      {iconEnd && <span className="btn__end" aria-hidden="true">{iconEnd === true ? <IArrow size={16} /> : iconEnd}</span>}
     </motion.a>
   )
 }
 
-// ───────────────────────── loader (brand stripes) ─────────────────────────
-export const StripeLoader = ({ label, className = '' }: { label?: string; className?: string }) => (
+// ───────────────────────── loader (thin line) ─────────────────────────
+export const LineLoader = ({ label, className = '' }: { label?: string; className?: string }) => (
   <div className={`sload ${className}`} role="status" aria-live="polite">
-    <div className="sload__bar" aria-hidden="true" />
+    <div className="sload__bar" aria-hidden="true"><span /></div>
     {label && <span className="sload__txt">{label}</span>}
   </div>
 )
@@ -88,7 +88,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div className="toasts" aria-live="polite" role="status">
         <AnimatePresence initial={false}>
           {list.map((t) => (
-            <motion.div key={t.id} layout className={`toast toast--${t.kind}`} initial={{ opacity: 0, y: -24, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -16, scale: 0.96 }} transition={spring}>
+            <motion.div key={t.id} layout className={`toast toast--${t.kind}`} initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={tween}>
               <span className="toast__ico">{t.kind === 'ok' ? <ICheck size={18} /> : t.kind === 'err' ? <IAlert size={18} /> : <IInfo size={18} />}</span>
               {t.text}
             </motion.div>
@@ -146,7 +146,7 @@ export function Sheet({ open, onClose, title, children, footer, className = '' }
   if (!mounted) return null
   const panelAnim = narrow
     ? { initial: { y: '100%' }, animate: { y: 0 }, exit: { y: '100%' } }
-    : { initial: { opacity: 0, scale: 0.94, y: 12 }, animate: { opacity: 1, scale: 1, y: 0 }, exit: { opacity: 0, scale: 0.96, y: 8 } }
+    : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 8 } }
   return createPortal(
     <AnimatePresence>
       {open && (
@@ -159,7 +159,7 @@ export function Sheet({ open, onClose, title, children, footer, className = '' }
             aria-labelledby={id}
             className={`sheet ${className}`}
             {...(reduce ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } } : panelAnim)}
-            transition={narrow ? { type: 'spring', stiffness: 420, damping: 40 } : spring}
+            transition={narrow ? { duration: 0.32, ease } : tween}
             drag={narrow && !reduce ? 'y' : false}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.6 }}
@@ -169,7 +169,7 @@ export function Sheet({ open, onClose, title, children, footer, className = '' }
             <div className="sheet__head">
               <h2 id={id} className="sheet__title">{title}</h2>
               <motion.button whileTap={tap} className="iconbtn" onClick={onClose} aria-label="×">
-                <IClose />
+                <IClose size={20} />
               </motion.button>
             </div>
             <div className="sheet__body">{children}</div>
@@ -218,7 +218,7 @@ export function SheetSelect<T extends string>({ label, value, placeholder, optio
                 onClick={() => { onChange(o.value); setTimeout(close, 140) }}
               >
                 <span>{o.label}</span>
-                <AnimatePresence>{o.value === value && <motion.span className="opt__check" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring}><ICheck size={18} /></motion.span>}</AnimatePresence>
+                <AnimatePresence>{o.value === value && <motion.span className="opt__check" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={tween}><ICheck size={18} /></motion.span>}</AnimatePresence>
               </motion.button>
             ))}
           </div>
@@ -231,7 +231,7 @@ export function SheetSelect<T extends string>({ label, value, placeholder, optio
 // ───────────────────────── chips ─────────────────────────
 export function Chip({ on, onClick, children, className = '', disabled }: { on?: boolean; onClick?: () => void; children: ReactNode; className?: string; disabled?: boolean }) {
   return (
-    <motion.button type="button" whileTap={disabled ? undefined : { scale: 0.94 }} transition={spring} className={`chip ${on ? 'is-on' : ''} ${className}`} aria-pressed={on ?? undefined} onClick={onClick} disabled={disabled}>
+    <motion.button type="button" whileTap={disabled ? undefined : tap} transition={tween} className={`chip ${on ? 'is-on' : ''} ${className}`} aria-pressed={on ?? undefined} onClick={onClick} disabled={disabled}>
       <AnimatePresence initial={false}>
         {on && (
           <motion.span className="chip__check" initial={{ width: 0, opacity: 0 }} animate={{ width: 18, opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={{ duration: 0.18 }}>
@@ -287,7 +287,7 @@ export function YesNo({ label, value, onChange, yes, no }: { label: string; valu
       <div className="seg" role="radiogroup" aria-labelledby={id}>
         {[true, false].map((v) => (
           <motion.button key={String(v)} type="button" role="radio" aria-checked={value === v} whileTap={tap} className={`seg__btn ${value === v ? 'is-on' : ''}`} onClick={() => onChange(v)}>
-            {value === v && <motion.span layoutId={`seg-${id}`} className="seg__pill" transition={spring} />}
+            {value === v && <motion.span layoutId={`seg-${id}`} className="seg__pill" transition={tween} />}
             <span>{v ? yes : no}</span>
           </motion.button>
         ))}
@@ -303,14 +303,14 @@ export function Stepper({ value, onChange, min = 0, max = 999, step = 1, unit, l
   return (
     <div className="stepper" role="group" aria-labelledby={id}>
       <span id={id} className="sr-only">{label}</span>
-      <motion.button type="button" whileTap={{ scale: 0.9 }} className="stepper__btn" onClick={() => set(value - step)} disabled={value <= min} aria-label={minusLabel}>
+      <motion.button type="button" whileTap={tap} className="stepper__btn" onClick={() => set(value - step)} disabled={value <= min} aria-label={minusLabel}>
         <IMinus size={26} />
       </motion.button>
       <label className="stepper__val">
-        <motion.input key={value} initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={spring} type="number" inputMode="decimal" min={min} max={max} step={step} value={value} aria-label={label} onChange={(e) => set(Number(e.target.value) || min)} />
+        <motion.input key={value} initial={{ opacity: 0.4 }} animate={{ opacity: 1 }} transition={{ duration: 0.16 }} type="number" inputMode="decimal" min={min} max={max} step={step} value={value} aria-label={label} onChange={(e) => set(Number(e.target.value) || min)} />
         {unit && <span className="stepper__unit">{unit}</span>}
       </label>
-      <motion.button type="button" whileTap={{ scale: 0.9 }} className="stepper__btn" onClick={() => set(value + step)} disabled={value >= max} aria-label={plusLabel}>
+      <motion.button type="button" whileTap={tap} className="stepper__btn" onClick={() => set(value + step)} disabled={value >= max} aria-label={plusLabel}>
         <IPlus size={26} />
       </motion.button>
     </div>
@@ -322,11 +322,11 @@ export function Check({ checked, onChange, children, invalid, id }: { checked: b
   return (
     <label className={`check ${invalid ? 'is-invalid' : ''}`} htmlFor={id}>
       <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <motion.span className="check__box" animate={{ scale: checked ? [1, 0.88, 1] : 1 }} transition={{ duration: 0.22 }} aria-hidden="true">
+      <span className="check__box" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20">
           <motion.path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" initial={false} animate={{ pathLength: checked ? 1 : 0 }} transition={{ duration: 0.2 }} />
         </svg>
-      </motion.span>
+      </span>
       <span className="check__txt">{children}</span>
     </label>
   )
@@ -381,8 +381,8 @@ export function Accordion({ items, id }: { items: { q: string; a: ReactNode }[];
             <h3 className="acc__h">
               <motion.button type="button" whileTap={{ scale: 0.99 }} className="acc__btn" aria-expanded={on} aria-controls={`${id}-${i}`} id={`${id}-b${i}`} onClick={() => setOpen(on ? null : i)}>
                 <span>{it.q}</span>
-                <motion.span className="acc__ico" animate={{ rotate: on ? 45 : 0 }} transition={spring} aria-hidden="true">
-                  <IPlus size={22} />
+                <motion.span className="acc__ico" animate={{ rotate: on ? 45 : 0 }} transition={tween} aria-hidden="true">
+                  <IPlus size={20} />
                 </motion.span>
               </motion.button>
             </h3>
@@ -428,12 +428,11 @@ export function Photo({ name, alt, sizes, className = '', priority, ...rest }: {
   )
 }
 
-/** Section heading with the brand stripe marker */
+/** Section heading: left-aligned title, optional muted lead and an action on the right */
 export function SectionHead({ title, lead, id, action, as: H = 'h2' }: { title: string; lead?: ReactNode; id?: string; action?: ReactNode; as?: 'h1' | 'h2' }) {
   return (
     <div className="shead">
       <div className="shead__main">
-        <Stripes n={3} className="shead__mark" />
         <H className="h2" id={id}>{title}</H>
         {lead && <p className="shead__lead">{lead}</p>}
       </div>

@@ -71,6 +71,7 @@ const pl = {
     consentPrivacy: 'Politykę prywatności',
     consentC: '. Dane posłużą tylko do obsługi zgłoszenia.',
     consentErr: 'Zaznacz zgodę, żebyśmy mogli przyjąć zgłoszenie.',
+    legalA: 'Wysyłając zgłoszenie, akceptujesz ', legalB: ' i ', legalC: '.',
     submit: 'Wyślij zgłoszenie',
     sending: 'Wysyłamy…',
     free: 'Zgłoszenie jest bezpłatne i do niczego nie zobowiązuje.',

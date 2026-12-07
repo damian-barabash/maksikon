@@ -4,8 +4,8 @@ import { useSearchParams } from 'react-router-dom'
 import { Flag } from '../components/Flags'
 import { Stars } from '../components/sections'
 import Seo from '../components/Seo'
-import { IAlert, IArrow, IBack, ICalendar, ICamera, ICheck, IClock, IMail, IPin, IUser } from '../components/icons'
-import { Btn, BtnLink, CheckDraw, Chip, ChipGroup, Field, SheetSelect, spring, StripeLoader, Stepper, Check, YesNo } from '../components/ui'
+import { IAlert, IBack, ICalendar, ICamera, ICheck, IClock, IMail, IPin, IUser } from '../components/icons'
+import { Btn, BtnLink, CheckDraw, Chip, ChipGroup, Field, SheetSelect, tween, LineLoader, Stepper, Check, YesNo } from '../components/ui'
 import { SUBURBS, WARSAW } from '../data/site'
 import { useT } from '../i18n'
 import { api, ApiError, type SlotMaster, type Slots } from '../lib/api'
@@ -75,7 +75,7 @@ export default function Request() {
       <Seo title={`${t.req.metaTitle} | Maksikon`} description={t.req.lead} path={P.request[l]} noindex />
       <section className="section section--first req">
         <div className="wrap wrap--narrow">
-          {tk === undefined ? <StripeLoader label={t.common.loading} /> : tk === null ? <Missing /> : <Wizard tk={tk} onTicket={setTk} />}
+          {tk === undefined ? <LineLoader label={t.common.loading} /> : tk === null ? <Missing /> : <Wizard tk={tk} onTicket={setTk} />}
         </div>
       </section>
     </>
@@ -345,7 +345,7 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
 
       <div className="wiz__bar">
         <div className="wiz__progress" role="progressbar" aria-label={r.progressLabel} aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-valuetext={r.progress(step + 1, STEPS.length)}>
-          <motion.span className="wiz__fill" initial={false} animate={{ width: `${pct}%` }} transition={spring} />
+          <motion.span className="wiz__fill" initial={false} animate={{ width: `${pct}%` }} transition={tween} />
         </div>
         <div className="wiz__meta">
           <span>{r.progress(step + 1, STEPS.length)} · {r.steps[step]}</span>
@@ -354,7 +354,7 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
         <ol className="wiz__steps" aria-label={r.progressLabel}>
           {STEPS.map((k, i) => (
             <li key={k}>
-              <motion.button type="button" whileTap={{ scale: 0.92 }} className={`wiz__dot ${i === step ? 'is-cur' : ''} ${i < step ? 'is-past' : ''}`} onClick={() => go(i)} aria-current={i === step ? 'step' : undefined}>
+              <motion.button type="button" whileTap={{ scale: 0.97 }} className={`wiz__dot ${i === step ? 'is-cur' : ''} ${i < step ? 'is-past' : ''}`} onClick={() => go(i)} aria-current={i === step ? 'step' : undefined}>
                 <span className="wiz__dotN">{i < step ? <ICheck size={14} /> : i + 1}</span>
                 <span className="wiz__dotL">{r.steps[i]}</span>
               </motion.button>
@@ -391,7 +391,7 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
           </Btn>
         )}
         {step < STEPS.length - 1 ? (
-          <Btn variant="dark" className="wiz__next" iconEnd={<IArrow size={20} />} onClick={() => go(step + 1)} loading={emailBusy}>
+          <Btn variant="dark" className="wiz__next" iconEnd onClick={() => go(step + 1)} loading={emailBusy}>
             {t.common.next}
           </Btn>
         ) : (
@@ -427,7 +427,7 @@ function SaveState({ s }: { s: Save }) {
 
 function Nudge({ icon, text, cta, onClick }: { icon: ReactNode; text: string; cta: string; onClick: () => void }) {
   return (
-    <motion.div className="nudge" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
+    <motion.div className="nudge" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={tween}>
       <span className="nudge__ico">{icon}</span>
       <p>{text}</p>
       <button type="button" className="linkbtn" onClick={onClick}>{cta}</button>
@@ -559,7 +559,7 @@ function TimeCard({ trade, form, set }: { trade: string | null; form: Form; set:
     </div>
   )
 
-  if (slots === null) return (<><CardHead q={tm.q} /><StripeLoader label={tm.loading} /></>)
+  if (slots === null) return (<><CardHead q={tm.q} /><LineLoader label={tm.loading} /></>)
   if (!anySlots) return (<><CardHead q={tm.fallbackQ} why={tm.fallbackWhy} />{fallback}</>)
 
   return (
@@ -581,8 +581,8 @@ function TimeCard({ trade, form, set }: { trade: string | null; form: Form; set:
             {days.map((d) => {
               const on = d.date === curDay
               return (
-                <motion.button key={d.date} type="button" role="option" aria-selected={on} whileTap={d.slots.length ? { scale: 0.94 } : undefined} disabled={!d.slots.length} className={`day ${on ? 'is-on' : ''}`} onClick={() => setDay(d.date)}>
-                  {on && <motion.span layoutId="day-pill" className="day__pill" transition={spring} />}
+                <motion.button key={d.date} type="button" role="option" aria-selected={on} whileTap={d.slots.length ? { scale: 0.97 } : undefined} disabled={!d.slots.length} className={`day ${on ? 'is-on' : ''}`} onClick={() => setDay(d.date)}>
+                  {on && <motion.span layoutId="day-pill" className="day__pill" transition={tween} />}
                   <span className="day__w">{fmtDay(d.date, { weekday: 'short' })}</span>
                   <span className="day__n">{fmtDay(d.date, { day: 'numeric' })}</span>
                   <span className="day__m">{fmtDay(d.date, { month: 'short' })}</span>
@@ -598,7 +598,7 @@ function TimeCard({ trade, form, set }: { trade: string | null; form: Form; set:
               {daySlots.map((s) => {
                 const on = form.requested_at === s.start
                 return (
-                  <motion.button key={s.start} type="button" whileTap={{ scale: 0.95 }} className={`slot ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={() => pickSlot(s.start)}>
+                  <motion.button key={s.start} type="button" whileTap={{ scale: 0.97 }} className={`slot ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={() => pickSlot(s.start)}>
                     <IClock size={16} /> {warsawTime(s.start, l)}–{warsawTime(s.end, l)}
                   </motion.button>
                 )
@@ -658,7 +658,7 @@ function MasterOpt({ m, on, onClick, title, sub }: { m?: SlotMaster; on: boolean
           <span className="mopt__title">{sub}</span>
         )}
       </span>
-      <AnimatePresence>{on && <motion.span className="mopt__check" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring}><ICheck size={16} /></motion.span>}</AnimatePresence>
+      <AnimatePresence>{on && <motion.span className="mopt__check" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={tween}><ICheck size={16} /></motion.span>}</AnimatePresence>
     </motion.button>
   )
 }
@@ -800,14 +800,14 @@ function DetailsCard({ form, set, d, setD, meta, setMeta, send, flush, onMoreBlu
           <div className="photos">
             <AnimatePresence initial={false}>
               {meta.photos.map((p, i) => (
-                <motion.span key={i} className="photos__item" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}>
+                <motion.span key={i} className="photos__item" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={tween}>
                   <img src={p} alt="" />
                   <span className="photos__ok"><ICheck size={14} /></span>
                 </motion.span>
               ))}
             </AnimatePresence>
             {meta.photos.length < 3 && (
-              <motion.label whileTap={{ scale: 0.95 }} className={`photos__add ${busy ? 'is-busy' : ''}`}>
+              <motion.label whileTap={{ scale: 0.97 }} className={`photos__add ${busy ? 'is-busy' : ''}`}>
                 <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={(e) => void add(e.target.files)} disabled={busy} />
                 {busy ? <span className="photos__spin" aria-label={x.uploading} /> : <ICamera size={26} />}
                 <span>{busy ? x.uploading : x.addPhoto}</span>

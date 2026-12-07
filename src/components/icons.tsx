@@ -57,15 +57,6 @@ export const IBriefcase = make(<><rect x="3.5" y="7" width="17" height="12.5" rx
 
 export const TRADE_ICON: Record<string, (p: P) => React.ReactElement> = { elektryk: IBolt, hydraulik: IDrop, 'zlota-raczka': IWrench, remont: IRoller, malowanie: IRoller }
 
-/** brand motif: Kobalt diagonal stripes ////// */
-export const Stripes = ({ n = 4, className = '' }: { n?: number; className?: string }) => (
-  <svg className={`stripes ${className}`} viewBox={`0 0 ${41 * (n - 1) + 86} 64`} aria-hidden="true" focusable="false">
-    {Array.from({ length: n }, (_, i) => (
-      <path key={i} d="M0 64L64 0H86L22 64Z" transform={`translate(${41 * i} 0)`} />
-    ))}
-  </svg>
-)
-
 /** The M monogram (inline; currentColor) */
 export const Monogram = ({ className = '' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 128 96" aria-hidden="true" focusable="false" fill="currentColor">

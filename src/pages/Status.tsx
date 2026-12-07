@@ -5,7 +5,7 @@ import { Crumbs } from '../components/page-bits'
 import { Stars } from '../components/sections'
 import Seo from '../components/Seo'
 import { IAlert, ICalendar, ICheck, IClose, IPin, ITag, IUser } from '../components/icons'
-import { Btn, Field, Sheet, spring, useToast } from '../components/ui'
+import { Btn, Field, Sheet, tween, useToast } from '../components/ui'
 import { useT } from '../i18n'
 import { ApiError, rpc, type TicketStatus } from '../lib/api'
 import { fmtDate, money } from '../lib/format'
@@ -223,7 +223,7 @@ export default function Status() {
         </div>
         <AnimatePresence>
           {cancelErr && (
-            <motion.p className="formerr" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={spring}>
+            <motion.p className="formerr" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={tween}>
               <IAlert size={18} /> {cancelErr}
             </motion.p>
           )}

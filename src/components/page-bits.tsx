@@ -7,7 +7,7 @@ import { priceLabel } from '../lib/format'
 import type { Job } from '../content/landings'
 import { useReport } from './Layout'
 import EstimateForm from './EstimateForm'
-import { IChevron, IInfo } from './icons'
+import { IChevron } from './icons'
 import { tap } from './ui'
 
 export type Crumb = { name: string; path: string }
@@ -78,7 +78,7 @@ export function Jobs({ jobs, title }: { jobs: Job[]; title: string }) {
                 </div>
                 <div className="job__end">
                   {s && <span className="job__price">{priceLabel(s, l)}</span>}
-                  <motion.button type="button" whileTap={tap} className="job__btn" onClick={() => report(j.t)}>
+                  <motion.button type="button" whileTap={tap} className="btn btn--light btn--sm job__btn" onClick={() => report(j.t)}>
                     {t.landing.quote}
                   </motion.button>
                 </div>
@@ -95,18 +95,15 @@ export function Tip({ t: title, d }: { t: string; d: string }) {
   const t = useT()
   return (
     <aside className="tip">
-      <span className="tip__ico"><IInfo size={22} /></span>
-      <div>
-        <p className="tip__k">{t.landing.tip}</p>
-        <p className="tip__t">{title}</p>
-        <p className="tip__d">{d}</p>
-      </div>
+      <p className="tip__k"><span className="dot" aria-hidden="true" />{t.landing.tip}</p>
+      <p className="tip__t">{title}</p>
+      <p className="tip__d">{d}</p>
     </aside>
   )
 }
 
 /** Page header (no photo) + main column + sticky form card. */
-export function SplitPage({ crumbs, title, lead, children, formTitle, chips }: { crumbs: Crumb[]; title: string; lead?: ReactNode; children: ReactNode; formTitle?: string; chips?: string[] }) {
+export function SplitPage({ crumbs, title, lead, children, formTitle }: { crumbs: Crumb[]; title: string; lead?: ReactNode; children: ReactNode; formTitle?: string }) {
   return (
     <section className="split">
       <div className="wrap split__grid">
@@ -118,7 +115,7 @@ export function SplitPage({ crumbs, title, lead, children, formTitle, chips }: {
         </div>
         <aside className="split__aside">
           <div className="card card--form">
-            <EstimateForm title={formTitle} chips={chips} />
+            <EstimateForm title={formTitle} />
           </div>
         </aside>
       </div>

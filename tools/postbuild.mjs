@@ -15,9 +15,9 @@ const htmls = files.filter((f) => f.endsWith('index.html'))
 
 // ── font preloads (only the subset that page needs) ──
 const asset = (re) => files.map((f) => '/' + relative(DIST, f).split('\\').join('/')).find((f) => re.test(f))
-const interLatin = asset(/inter-latin-wght-normal-[\w-]+\.woff2$/)
-const interCyr = asset(/inter-cyrillic-wght-normal-[\w-]+\.woff2$/)
-const barlow = asset(/barlow-semi-condensed-latin-700-normal-[\w-]+\.woff2$/)
+const onestLatin = asset(/onest-latin-wght-normal-[\w-]+\.woff2$/)
+const onestLatinExt = asset(/onest-latin-ext-wght-normal-[\w-]+\.woff2$/)
+const onestCyr = asset(/onest-cyrillic-wght-normal-[\w-]+\.woff2$/)
 const pre = (href) => (href ? `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>` : '')
 
 const today = new Date().toISOString().slice(0, 10)
@@ -25,8 +25,9 @@ const urls = []
 for (const f of htmls) {
   let html = readFileSync(f, 'utf8')
   const ru = /<html[^>]*lang="ru"/.test(html)
-  if (!html.includes('rel="preload" href="/assets/inter')) {
-    const links = [pre(ru ? interCyr : interLatin), pre(barlow)].join('')
+  const pl = /<html[^>]*lang="pl"/.test(html)
+  if (!html.includes('rel="preload" href="/assets/onest')) {
+    const links = [pre(ru ? onestCyr : onestLatin), pl ? pre(onestLatinExt) : ''].join('')
     html = html.replace('</title>', `</title>${links}`)
     writeFileSync(f, html)
   }

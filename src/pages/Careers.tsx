@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 import { normPhone } from '../components/EstimateForm'
 import { Crumbs } from '../components/page-bits'
 import Seo from '../components/Seo'
-import { IAlert, IArrow, IBriefcase, ICalendar, IClose, IFile, IPin, IRoute, ITag, IUser, IWrench } from '../components/icons'
-import { Btn, BtnLink, Check, CheckDraw, Chip, ChipGroup, Field, FieldMsg, Photo, SectionHead, SheetSelect, Stepper, YesNo, spring, tap } from '../components/ui'
+import { IAlert, IClose, IFile } from '../components/icons'
+import { Btn, BtnLink, Check, CheckDraw, Chip, ChipGroup, Field, FieldMsg, Photo, SectionHead, SheetSelect, Stepper, YesNo, tween, tap } from '../components/ui'
 import { CATEGORIES, SUBURBS, tr, WARSAW, type Trade } from '../data/site'
 import { useT } from '../i18n'
 import { api, ApiError } from '../lib/api'
@@ -17,7 +17,6 @@ import { SITE_URL } from '../config'
 const TRADES: Trade[] = ['elektryk', 'hydraulik', 'zlota-raczka', 'remont']
 const HOURS = ['< 20', '20–30', '30–40', '40+']
 const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf']
-const BEN_ICONS = [IBriefcase, ICalendar, IPin, ITag, IWrench, IUser]
 type FileItem = { name: string; data: string; size: number }
 
 export default function Careers() {
@@ -156,7 +155,7 @@ export default function Careers() {
             <Crumbs items={crumbs} />
             <h1 className="h1">{c.title}</h1>
             <p className="hero__lead">{c.lead}</p>
-            <Btn variant="primary" size="lg" onClick={scrollToForm} iconEnd={<IArrow size={20} />}>{c.apply}</Btn>
+            <Btn variant="dark" size="lg" onClick={scrollToForm} iconEnd>{c.apply}</Btn>
           </div>
           <figure className="hero__photo">
             <Photo name="praca-montaz" alt={c.photoAlt} sizes="(min-width: 960px) 46vw, 92vw" priority />
@@ -164,21 +163,20 @@ export default function Careers() {
         </div>
       </section>
 
-      <section className="section section--paper2" aria-labelledby="ben-h">
+      <section className="section" aria-labelledby="ben-h">
         <div className="wrap">
-          <SectionHead id="ben-h" title={c.benefitsTitle} />
-          <ul className="why">
-            {c.benefits.map((b, i) => {
-              const Ico = BEN_ICONS[i] ?? IRoute
-              return (
+          <div className="panel">
+            <SectionHead id="ben-h" title={c.benefitsTitle} />
+            <ul className="why">
+              {c.benefits.map((b, i) => (
                 <li key={b.t} className="why__item">
-                  <span className="why__ico"><Ico size={24} /></span>
+                  <span className="why__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="h3">{b.t}</h3>
                   <p>{b.d}</p>
                 </li>
-              )
-            })}
-          </ul>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -188,19 +186,20 @@ export default function Careers() {
           <ol className="how">
             {c.how.map((s, i) => (
               <li key={s.t} className="how__step">
-                <span className="how__n" aria-hidden="true">{i + 1}</span>
-                <div><h3 className="h3">{s.t}</h3><p>{s.d}</p></div>
+                <span className="how__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="h3">{s.t}</h3>
+                <p>{s.d}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="section section--paper2" aria-labelledby="apply-h">
+      <section className="section section--top0" aria-labelledby="apply-h">
         <div className="wrap wrap--narrow">
           <AnimatePresence mode="wait" initial={false}>
             {done ? (
-              <motion.div key="done" className="card thanks__card" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={spring}>
+              <motion.div key="done" className="card thanks__card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={tween}>
                 <CheckDraw size={84} className="thanks__check" />
                 <h2 className="h2">{c.done.title}</h2>
                 <p className="lead">{c.done.text}</p>

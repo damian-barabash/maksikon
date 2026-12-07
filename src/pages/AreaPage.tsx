@@ -3,7 +3,7 @@ import Hero from '../components/Hero'
 import { Crumbs, Jobs, PriceTable } from '../components/page-bits'
 import { Faq, HowItWorks } from '../components/sections'
 import Seo from '../components/Seo'
-import { IArrow, IPin, TRADE_ICON } from '../components/icons'
+import { IArrow } from '../components/icons'
 import { SectionHead } from '../components/ui'
 import { SITE_URL } from '../config'
 import { areaFaq, areaInfo, areaJobs, tradeWord } from '../content/areas'
@@ -57,7 +57,6 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
   const where = isWarsaw ? `${p.name}, Warszawa` : p.name
   const metaTitle = `${w.nom} ${p.name}${isWarsaw ? ' (Warszawa)' : ''} — z dojazdem, cennik | Maksikon`
   const metaDesc = `${w.nom} ${a.loc}: ${jobs.slice(0, 3).map((j) => j.t.toLowerCase()).join(', ')}. ${isWarsaw ? `Dojazd ${fee} wliczony w wycenę.` : 'Dojeżdżamy z Warszawy.'} Opisz problem i zobacz cenę od razu.`
-  const Ico = TRADE_ICON[trade]
   return (
     <>
       <Seo
@@ -76,7 +75,6 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
         lead={`${INTRO_TRADE[trade](a.to)} Opisz problem — od razu pokażemy orientacyjną cenę${isWarsaw ? ' z dojazdem' : ''}.`}
         photo={lc.photo}
         photoAlt={lc.photoAlt}
-        chips={lc.chips}
         crumbs={<Crumbs items={crumbs} />}
         formTitle={t.landing.formTitle}
         points={[isWarsaw ? `Dojazd ${a.to} — ${fee}` : `Dojazd ${a.to}`, 'Cena orientacyjna od razu', 'Status zgłoszenia online']}
@@ -85,7 +83,7 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
       <section className="section section--tight">
         <div className="wrap intro">
           <div className="intro__text prose">
-            <h2 className="h3"><IPin size={20} /> {p.name}</h2>
+            <h2 className="h3">{p.name}</h2>
             <p>{a.intro}</p>
             <p>
               {isWarsaw
@@ -98,13 +96,15 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
 
       <Jobs jobs={jobs} title={`Typowe zlecenia ${a.loc}`} />
 
-      <section className="section section--paper2" aria-labelledby="ap-prices">
+      <section className="section" aria-labelledby="ap-prices">
         <div className="wrap">
+          <div className="panel">
           <SectionHead id="ap-prices" title={`${w.nom} — przykładowe ceny`} lead={t.services.lead} action={<Link className="more" to={P.prices.pl}>{t.landing.allPrices} <IArrow size={18} /></Link>} />
           <div className="plist plist--cols">
             {cats.map((c) => (
               <PriceTable key={c.slug} cat={c} headingLevel="h3" link={<Link className="more" to={catPath('pl', c.slug)}>{t.prices.seeCategory} <IArrow size={16} /></Link>} />
             ))}
+          </div>
           </div>
         </div>
       </section>
@@ -112,7 +112,7 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
       <HowItWorks />
       <Faq items={faq} title={`${w.nom} ${a.loc} — pytania`} />
 
-      <section className="section section--paper2" aria-labelledby="ap-near">
+      <section className="section" aria-labelledby="ap-near">
         <div className="wrap area">
           {near.length > 0 && (
             <div>
@@ -128,11 +128,9 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
             <h2 className="h3">{t.landing.otherTrades} {a.loc}</h2>
             <ul className="tradelinks">
               {others.map((o) => {
-                const OI = TRADE_ICON[o]
                 return (
                   <li key={o}>
                     <Link to={areaPath(o, p)} className="tradelink">
-                      <span className="tradelink__ico"><OI size={22} /></span>
                       <span className="tradelink__txt"><b>{tradeWord[o].nom} {a.loc}</b><span>{t.tradeShort[o]}</span></span>
                       <IArrow size={20} />
                     </Link>
@@ -141,7 +139,6 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
               })}
               <li>
                 <Link to={LP[trade].pl} className="tradelink">
-                  <span className="tradelink__ico"><Ico size={22} /></span>
                   <span className="tradelink__txt"><b>{w.nom} — cała Warszawa</b><span>{t.tradeShort[trade]}</span></span>
                   <IArrow size={20} />
                 </Link>

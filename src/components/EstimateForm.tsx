@@ -7,8 +7,8 @@ import { ceil10, floor10, money, unitLabel } from '../lib/format'
 import { P } from '../lib/paths'
 import { useLive } from '../lib/site-context'
 import { saveTicket, store } from '../lib/storage'
-import { IAlert, IArrow, IBolt, IChat, Stripes } from './icons'
-import { Btn, Check, Chip, CountUp, FieldMsg, StripeLoader, Stepper, ease, spring, useToast } from './ui'
+import { IAlert, IBolt, IChat } from './icons'
+import { Btn, CountUp, FieldMsg, LineLoader, Stepper, ease, tween, useToast } from './ui'
 
 type EstState = { s: 'idle' } | { s: 'loading' } | { s: 'done'; d: Estimate } | { s: 'error' }
 const DRAFT = 'mk.draft'
@@ -44,7 +44,7 @@ const prettyPhone = (v: string) => {
 }
 
 /** Step 1 — "Co się stało?" + phone + AI estimate → creates the ticket and opens the details page. */
-export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: string[]; title?: string; idSuffix?: string }) {
+export default function EstimateForm({ title, idSuffix = '' }: { title?: string; idSuffix?: string }) {
   const t = useT()
   const f = t.form
   const live = useLive()
@@ -55,10 +55,9 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
 
   const [text, setText] = useState('')
   const [phone, setPhone] = useState('')
-  const [consent, setConsent] = useState(false)
   const [est, setEst] = useState<EstState>({ s: 'idle' })
   const [qty, setQty] = useState<number | null>(null)
-  const [err, setErr] = useState<{ text?: boolean; phone?: boolean; consent?: boolean; form?: string }>({})
+  const [err, setErr] = useState<{ text?: boolean; phone?: boolean; form?: string }>({})
   const [sending, setSending] = useState(false)
   const [hp, setHp] = useState('')
   const lastText = useRef('')
@@ -130,14 +129,6 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
   const result = est.s === 'done' ? est.d : null
   const range = useMemo(() => calcRange(result, qty, fee), [result, qty, fee])
 
-  const addChip = (c: string) => {
-    const cur = text.trim()
-    const next = !cur ? c : cur.toLowerCase().includes(c.toLowerCase()) ? cur : `${cur.replace(/[.,;]$/, '')}, ${c.toLowerCase()}`
-    setText(next)
-    setErr((e) => ({ ...e, text: false }))
-    taRef.current?.focus({ preventScroll: true })
-  }
-
   // "Wyceń to" buttons on landing pages put a job into the description
   useEffect(() => {
     const on = (e: Event) => {
@@ -157,10 +148,10 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
     e.preventDefault()
     const desc = text.trim()
     const ph = normPhone(phone)
-    const nextErr = { text: desc.length < 5, phone: !ph, consent: !consent }
+    const nextErr = { text: desc.length < 5, phone: !ph }
     setErr(nextErr)
-    if (nextErr.text || nextErr.phone || nextErr.consent) {
-      const first = nextErr.text ? 'textarea' : nextErr.phone ? 'input[type=tel]' : 'input[type=checkbox]'
+    if (nextErr.text || nextErr.phone) {
+      const first = nextErr.text ? 'textarea' : 'input[type=tel]'
       rootRef.current?.querySelector<HTMLElement>(first)?.focus()
       return
     }
@@ -184,6 +175,7 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
         urgent: !!d?.urgent,
         trade: d?.trade ?? null,
         summary: d?.summary ?? null,
+        // acceptance of the Terms / Privacy Policy is given by sending (notice under the button)
         consent: true,
         hp,
       })
@@ -193,14 +185,13 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
       nav(`${P.request[t.code]}?n=${encodeURIComponent(r.number)}`)
     } catch (ex) {
       const code = ex instanceof ApiError ? ex.code : 'server'
-      if (ex instanceof ApiError && code === 'validation') setErr({ text: ex.fields.includes('description'), phone: ex.fields.includes('phone'), consent: ex.fields.includes('consent'), form: f.errors.validation })
+      if (ex instanceof ApiError && code === 'validation') setErr({ text: ex.fields.includes('description'), phone: ex.fields.includes('phone'), form: f.errors.validation })
       else setErr((x) => ({ ...x, form: f.errors[code] ?? f.errors.server }))
       setSending(false)
     }
   }
 
-  const idT = `desc${idSuffix}`, idP = `phone${idSuffix}`, idC = `consent${idSuffix}`
-  const chipList = chips ?? f.chips
+  const idT = `desc${idSuffix}`, idP = `phone${idSuffix}`
   const needsItem = result?.needs ? result.items?.find((i) => i.code === result.needs!.code) : null
 
   return (
@@ -221,31 +212,24 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
       </div>
       <FieldMsg id={`${idT}-d`} error={err.text && f.descErr} hint={f.hint} />
 
-      <div className="eform__chips" role="group" aria-label={f.chipsLabel}>
-        {chipList.map((c) => (
-          <Chip key={c} on={text.toLowerCase().includes(c.toLowerCase())} onClick={() => addChip(c)}>{c}</Chip>
-        ))}
-      </div>
-
       {/* estimate panel */}
       <AnimatePresence mode="popLayout" initial={false}>
         {est.s === 'idle' && text.trim().length >= 5 && (
-          <motion.div key="cta" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.2 }}>
+          <motion.div key="cta" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             <Btn type="button" variant="light" block onClick={() => run(text)} icon={<IBolt size={18} />}>{f.check}</Btn>
           </motion.div>
         )}
         {est.s === 'loading' && (
           <motion.div key="load" className="est est--load" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-            <StripeLoader label={f.checking} />
+            <LineLoader label={f.checking} />
           </motion.div>
         )}
         {est.s === 'done' && result && (range ? (
-          <motion.div key="res" className="est" initial={{ opacity: 0, y: 14, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={spring} aria-live="polite">
-            <Stripes n={5} className="est__stripes" />
+          <motion.div key="res" className="est" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={tween} aria-live="polite">
             <div className="est__top">
               <span className="est__label">{f.estimate}</span>
               {result.urgent && (
-                <motion.span className="badge badge--urgent" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ ...spring, delay: 0.25 }}>
+                <motion.span className="badge badge--urgent" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...tween, delay: 0.2 }}>
                   <IAlert size={14} /> {f.urgent}
                 </motion.span>
               )}
@@ -276,7 +260,7 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
             )}
           </motion.div>
         ) : (
-          <motion.div key="fb" className="est est--soft" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}>
+          <motion.div key="fb" className="est est--soft" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={tween}>
             <IChat size={24} />
             <div>
               <b>{result.out_of_scope && !result.fallback ? f.outTitle : f.fallbackTitle}</b>
@@ -285,7 +269,7 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
           </motion.div>
         ))}
         {est.s === 'error' && (
-          <motion.div key="err" className="est est--soft" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}>
+          <motion.div key="err" className="est est--soft" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={tween}>
             <IChat size={24} />
             <div>
               <b>{f.fallbackTitle}</b>
@@ -316,11 +300,6 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
         <FieldMsg id={`${idP}-d`} error={err.phone && f.phoneErr} hint={f.phoneHint} />
       </div>
 
-      <Check id={idC} checked={consent} onChange={(v) => { setConsent(v); if (v) setErr((x) => ({ ...x, consent: false })) }} invalid={err.consent}>
-        {f.consentA}<Link to={P.terms[t.code]} target="_blank">{f.consentTerms}</Link>{f.consentB}<Link to={P.privacy[t.code]} target="_blank">{f.consentPrivacy}</Link>{f.consentC}
-      </Check>
-      <FieldMsg error={err.consent && f.consentErr} />
-
       {/* honeypot — hidden from people, bots fill it */}
       <div className="hp" aria-hidden="true">
         <label>Website<input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} /></label>
@@ -334,10 +313,12 @@ export default function EstimateForm({ chips, title, idSuffix = '' }: { chips?: 
         )}
       </AnimatePresence>
 
-      <Btn type="submit" variant="dark" size="lg" block loading={sending} iconEnd={!sending ? <IArrow size={20} /> : undefined}>
+      <Btn type="submit" variant="dark" size="lg" block loading={sending} iconEnd={!sending || undefined}>
         {sending ? f.sending : f.submit}
       </Btn>
-      <p className="eform__free">{f.free}</p>
+      <p className="eform__legal">
+        {f.legalA}<Link to={P.terms[t.code]} target="_blank">{f.consentTerms}</Link>{f.legalB}<Link to={P.privacy[t.code]} target="_blank">{f.consentPrivacy}</Link>{f.legalC}
+      </p>
     </motion.form>
   )
 }

@@ -10,8 +10,8 @@ import { AREA_TRADES, areaPath, catPath, LP, P, type AreaTrade, type Landing } f
 import { useLive } from '../lib/site-context'
 import type { QA } from '../content/faq'
 import { Flag } from './Flags'
-import { IArrow, IChat, IClock, IRoute, IShield, IStar, ITag, IUser, TRADE_ICON } from './icons'
-import { Accordion, Photo, SectionHead, spring, tap } from './ui'
+import { IArrow, IStar } from './icons'
+import { Accordion, Photo, SectionHead, tween, tap } from './ui'
 
 export const TRADE_PHOTO: Record<Landing, string> = {
   elektryk: 'elektryk-gniazdka',
@@ -31,11 +31,9 @@ export function HowItWorks() {
         <ol className="how">
           {t.how.steps.map((s, i) => (
             <li key={i} className="how__step">
-              <span className="how__n" aria-hidden="true">{i + 1}</span>
-              <div>
-                <h3 className="h3">{s.t}</h3>
-                <p>{s.d}</p>
-              </div>
+              <span className="how__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="h3">{s.t}</h3>
+              <p>{s.d}</p>
             </li>
           ))}
         </ol>
@@ -56,16 +54,16 @@ export function Services({ trades = ['elektryk', 'hydraulik', 'zlota-raczka', 'r
           {trades.map((k) => {
             const cats = k === 'malowanie' ? CATEGORIES.filter((c) => c.slug === 'malowanie') : catsOf(k as Trade)
             const from = minPrice(cats)
-            const Ico = TRADE_ICON[k]
             return (
-              <motion.li key={k} className="tcard" whileTap={{ scale: 0.98 }} transition={spring}>
+              <motion.li key={k} className="tcard" whileTap={tap} transition={tween}>
                 <Link to={LP[k][l]} className="tcard__link">
-                  <Photo name={TRADE_PHOTO[k]} alt="" sizes="(min-width: 1100px) 25vw, (min-width: 720px) 45vw, 80vw" className="tcard__img" />
-                  {from != null && <span className="tcard__price">{t.services.from} {money(from, l)}</span>}
+                  <span className="tcard__media">
+                    <Photo name={TRADE_PHOTO[k]} alt="" sizes="(min-width: 1100px) 25vw, (min-width: 720px) 45vw, 80vw" className="tcard__img" />
+                  </span>
                   <span className="tcard__body">
-                    <span className="tcard__ico"><Ico size={20} /></span>
-                    <span className="tcard__title">{t.trades[k]}</span>
+                    <span className="tcard__title">{t.trades[k]} <IArrow size={18} /></span>
                     <span className="tcard__desc">{t.tradeShort[k]}</span>
+                    {from != null && <span className="tcard__price">{t.services.from} {money(from, l)}</span>}
                   </span>
                 </Link>
               </motion.li>
@@ -80,12 +78,10 @@ export function Services({ trades = ['elektryk', 'hydraulik', 'zlota-raczka', 'r
                 const from = minPrice([c])
                 return (
                   <li key={c.slug}>
-                    <motion.div whileTap={tap}>
-                      <Link to={catPath(l, c.slug)} className="cat">
-                        <span>{tr(c.name, l)}</span>
-                        {from != null && <span className="cat__from">{t.services.from} {money(from, l)}</span>}
-                      </Link>
-                    </motion.div>
+                    <Link to={catPath(l, c.slug)} className="cat">
+                      <span>{tr(c.name, l)}</span>
+                      {from != null && <span className="cat__from">{t.services.from} {money(from, l)}</span>}
+                    </Link>
                   </li>
                 )
               })}
@@ -98,27 +94,27 @@ export function Services({ trades = ['elektryk', 'hydraulik', 'zlota-raczka', 'r
 }
 
 // ───────────────────────── why us ─────────────────────────
-const WHY_ICONS = [ITag, IRoute, IClock, IShield, IUser, IChat]
 export function WhyUs() {
   const t = useT()
   const live = useLive()
   return (
-    <section className="section section--paper2" aria-labelledby="why-h">
+    <section className="section" aria-labelledby="why-h">
       <div className="wrap">
-        <SectionHead id="why-h" title={t.why.title} />
-        <ul className="why">
-          {t.why.items.map((it, i) => {
-            const Ico = WHY_ICONS[i] ?? IShield
-            const d = typeof it.d === 'function' ? it.d(money(live.travel_fee ?? 50, t.code)) : it.d
-            return (
-              <li key={i} className="why__item">
-                <span className="why__ico"><Ico size={24} /></span>
-                <h3 className="h3">{it.t}</h3>
-                <p>{d}</p>
-              </li>
-            )
-          })}
-        </ul>
+        <div className="panel">
+          <SectionHead id="why-h" title={t.why.title} />
+          <ul className="why">
+            {t.why.items.map((it, i) => {
+              const d = typeof it.d === 'function' ? it.d(money(live.travel_fee ?? 50, t.code)) : it.d
+              return (
+                <li key={i} className="why__item">
+                  <span className="why__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="h3">{it.t}</h3>
+                  <p>{d}</p>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   )
@@ -269,14 +265,14 @@ export function AreaServed({ trade: initial = 'elektryk' }: { trade?: AreaTrade 
   const [trade, setTrade] = useState<AreaTrade>(initial)
   const pl = t.code === 'pl'
   return (
-    <section className="section section--paper2" aria-labelledby="area-h">
+    <section className="section" aria-labelledby="area-h">
       <div className="wrap">
         <SectionHead id="area-h" title={t.area.title} lead={t.area.lead} action={<Link className="more" to={P.areas[t.code]}>{t.area.all} <IArrow size={18} /></Link>} />
         {pl && (
           <div className="seg seg--tabs" role="tablist" aria-label={t.area.pick}>
             {AREA_TRADES.map((k) => (
               <motion.button key={k} role="tab" aria-selected={trade === k} whileTap={tap} className={`seg__btn ${trade === k ? 'is-on' : ''}`} onClick={() => setTrade(k)}>
-                {trade === k && <motion.span layoutId="area-pill" className="seg__pill" transition={spring} />}
+                {trade === k && <motion.span layoutId="area-pill" className="seg__pill" transition={tween} />}
                 <span>{t.trades[k]}</span>
               </motion.button>
             ))}

@@ -7,8 +7,8 @@ import { LANDINGS, LOCALES, LP, P, type Locale } from '../lib/paths'
 import { LiveProvider, telHref, useLive } from '../lib/site-context'
 import { SITE } from '../data/site'
 import { CookieBanner, openCookieSettings } from './Cookies'
-import { IArrow, IChevronDown, IClose, IGlobe, IHome, IList, IMenu, IPhone, IPlus, ISearch, Monogram, Stripes, TRADE_ICON } from './icons'
-import { BtnA, Sheet, spring, tap, ToastProvider } from './ui'
+import { IArrow, IChevronDown, IClose, IHome, IList, IMenu, IPhone, IPlus, ISearch } from './icons'
+import { BtnA, Sheet, tween, tap, ToastProvider } from './ui'
 import { useHandle } from './Seo'
 
 let hydrated = false
@@ -44,13 +44,13 @@ function Shell() {
     <>
       <a className="skip" href="#main">{t.skip}</a>
       <Header />
-      {/* page transition: SSR / first paint is static (no hidden content), later route changes slide in */}
+      {/* page transition: SSR / first paint is static (no hidden content), later route changes fade in */}
       <motion.main
         id="main"
         key={pathname}
-        initial={first ? false : reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        initial={first ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reduce ? 0.01 : 0.24, ease: [0.22, 1, 0.36, 1] }}
       >
         <Outlet />
       </motion.main>
@@ -117,25 +117,19 @@ function Header() {
             <NavLink to={P.careers[t.code]} className="hdr__link">{t.nav.careersShort}</NavLink>
           </nav>
           <div className="hdr__end">
-            <motion.button whileTap={tap} className="hdr__lang" onClick={() => setLang(true)} aria-label={t.langLabel} aria-haspopup="dialog">
-              <IGlobe size={20} />
-              <span>{t.code.toUpperCase()}</span>
-            </motion.button>
             {live.phone && (
-              <BtnA href={telHref(live.phone)} variant="light" className="hdr__phone" icon={<IPhone size={18} />}>
-                {live.phone}
-              </BtnA>
+              <a href={telHref(live.phone)} className="hdr__phone">{live.phone}</a>
             )}
-            <motion.button whileTap={tap} className="btn btn--dark hdr__cta" onClick={report}>
-              <span className="btn__txt">{t.nav.report}</span>
+            <button className="hdr__lang" onClick={() => setLang(true)} aria-label={`${t.langLabel}: ${t.langName[t.code]}`} aria-haspopup="dialog">
+              {t.code.toUpperCase()} <IChevronDown size={14} />
+            </button>
+            <motion.button whileTap={tap} className="btn btn--dark btn--sm hdr__cta" onClick={report} aria-label={t.nav.report}>
+              <span className="btn__txt hdr__ctaL">{t.nav.report}</span>
+              <span className="btn__txt hdr__ctaS" aria-hidden="true">{t.nav.reportShort}</span>
             </motion.button>
-            <motion.button whileTap={tap} className="hdr__burger" aria-expanded={menu} aria-controls="mmenu" onClick={() => setMenu((v) => !v)} aria-label={t.nav.menu}>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span key={menu ? 'x' : 'm'} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.16 }}>
-                  {menu ? <IClose /> : <IMenu />}
-                </motion.span>
-              </AnimatePresence>
-            </motion.button>
+            <button className="hdr__burger" aria-expanded={menu} aria-controls="mmenu" onClick={() => setMenu((v) => !v)} aria-label={t.nav.menu}>
+              {menu ? <IClose size={24} /> : <IMenu size={24} />}
+            </button>
           </div>
         </div>
       </header>
@@ -163,23 +157,17 @@ function ServicesMenu() {
     <div className="pop" ref={ref} onMouseLeave={() => setOpen(false)}>
       <button className={`hdr__link ${open ? 'is-open' : ''}`} aria-expanded={open} aria-controls="svc-pop" onClick={() => setOpen((v) => !v)} onMouseEnter={() => setOpen(true)}>
         {t.nav.services}
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={spring} style={{ display: 'inline-flex' }}><IChevronDown size={16} /></motion.span>
+        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={tween} style={{ display: 'inline-flex' }}><IChevronDown size={14} /></motion.span>
       </button>
       <AnimatePresence>
         {open && (
-          <motion.div id="svc-pop" className="pop__panel" initial={{ opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }} transition={spring}>
-            {LANDINGS.map((k) => {
-              const Ico = TRADE_ICON[k]
-              return (
-                <Link key={k} to={LP[k][t.code]} className="pop__item">
-                  <span className="pop__ico"><Ico size={20} /></span>
-                  <span>
-                    <b>{t.trades[k]}</b>
-                    <small>{t.tradeShort[k]}</small>
-                  </span>
-                </Link>
-              )
-            })}
+          <motion.div id="svc-pop" className="pop__panel" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={tween}>
+            {LANDINGS.map((k) => (
+              <Link key={k} to={LP[k][t.code]} className="pop__item">
+                <b>{t.trades[k]}</b>
+                <small>{t.tradeShort[k]}</small>
+              </Link>
+            ))}
             <Link to={P.areas[t.code]} className="pop__foot">{t.nav.areas} <IArrow size={16} /></Link>
           </motion.div>
         )}
@@ -200,35 +188,39 @@ function MobileMenu({ open, onClose, onLang }: { open: boolean; onClose: () => v
     return () => window.removeEventListener('keydown', k)
   }, [open, onClose])
   const links = [
-    ...LANDINGS.map((k) => ({ to: LP[k][t.code], label: t.trades[k], Ico: TRADE_ICON[k] })),
-    { to: P.prices[t.code], label: t.nav.prices, Ico: IList },
-    { to: P.status[t.code], label: t.nav.status, Ico: ISearch },
-    { to: P.areas[t.code], label: t.nav.areas, Ico: IHome },
-    { to: P.careers[t.code], label: t.nav.careers, Ico: IPlus },
+    ...LANDINGS.map((k) => ({ to: LP[k][t.code], label: t.trades[k] })),
+    { to: P.prices[t.code], label: t.nav.prices },
+    { to: P.status[t.code], label: t.nav.status },
+    { to: P.areas[t.code], label: t.nav.areas },
+    { to: P.careers[t.code], label: t.nav.careers },
   ]
   return (
     <AnimatePresence>
       {open && (
         <motion.div id="mmenu" className="mmenu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-          <motion.nav className="mmenu__panel" aria-label={t.nav.main} initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={spring}>
-            <motion.ul initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.03 } } }}>
-              {links.map(({ to, label, Ico }) => (
-                <motion.li key={to} variants={{ h: { opacity: 0, x: -12 }, s: { opacity: 1, x: 0 } }}>
+          <motion.nav className="mmenu__panel" aria-label={t.nav.main} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -6, opacity: 0 }} transition={tween}>
+            <ul>
+              {links.map(({ to, label }) => (
+                <li key={to}>
                   <NavLink to={to} className="mmenu__link" onClick={onClose}>
-                    <span className="mmenu__ico"><Ico size={22} /></span>
                     {label}
+                    <IArrow size={18} />
                   </NavLink>
-                </motion.li>
+                </li>
               ))}
-            </motion.ul>
+              <li>
+                <button className="mmenu__link" onClick={onLang}>
+                  {t.langLabel}
+                  <span className="mmenu__val">{t.langName[t.code]}</span>
+                </button>
+              </li>
+            </ul>
             <div className="mmenu__foot">
               <motion.button whileTap={tap} className="btn btn--dark btn--lg btn--block" onClick={() => { onClose(); setTimeout(report, 220) }}>
                 <span className="btn__txt">{t.nav.report}</span>
+                <span className="btn__end" aria-hidden="true"><IArrow size={16} /></span>
               </motion.button>
               {live.phone && <BtnA href={telHref(live.phone)} variant="light" size="lg" block icon={<IPhone size={20} />}>{live.phone}</BtnA>}
-              <motion.button whileTap={tap} className="mmenu__lang" onClick={onLang}>
-                <IGlobe size={20} /> {t.langName[t.code]}
-              </motion.button>
             </div>
           </motion.nav>
           <div className="mmenu__shade" onClick={onClose} />
@@ -278,19 +270,19 @@ function BottomBar() {
         const on = match(path)
         return (
           <Link key={to} to={to} className={`tab ${on ? 'is-on' : ''}`} aria-current={on ? 'page' : undefined}>
-            {on && <motion.span layoutId="tab-pill" className="tab__pill" transition={spring} />}
-            <motion.span className="tab__ico" whileTap={{ scale: 0.86 }}><Ico size={22} /></motion.span>
+            <motion.span className="tab__ico" whileTap={tap}><Ico size={22} /></motion.span>
             <span className="tab__lbl">{label}</span>
+            {on && <span className="tab__dot" aria-hidden="true" />}
           </Link>
         )
       })}
       {live.phone ? (
-        <motion.a whileTap={{ scale: 0.94 }} href={telHref(live.phone)} className="tab tab--cta">
+        <motion.a whileTap={tap} href={telHref(live.phone)} className="tab tab--cta">
           <span className="tab__ico"><IPhone size={22} /></span>
           <span className="tab__lbl">{t.nav.call}</span>
         </motion.a>
       ) : (
-        <motion.button whileTap={{ scale: 0.94 }} className="tab tab--cta" onClick={report}>
+        <motion.button whileTap={tap} className="tab tab--cta" onClick={report}>
           <span className="tab__ico"><IPlus size={22} /></span>
           <span className="tab__lbl">{t.nav.reportShort}</span>
         </motion.button>
@@ -308,20 +300,25 @@ function Footer({ band = true }: { band?: boolean }) {
   const l = t.code
   return (
     <footer className="ftr">
-      {band && <div className="ftr__band">
-        <div className="wrap ftr__cta">
-          <p className="ftr__claim">{t.cta.title}</p>
-          <motion.button whileTap={tap} className="btn btn--primary btn--lg" onClick={report}>
-            <span className="btn__txt">{t.cta.button}</span>
-          </motion.button>
-          <Stripes n={6} className="ftr__stripes" />
+      {band && (
+        <div className="wrap">
+          <div className="ftr__cta">
+            <p className="ftr__claim">{t.cta.title}</p>
+            <motion.button whileTap={tap} className="btn btn--white btn--lg" onClick={report}>
+              <span className="btn__txt">{t.cta.button}</span>
+              <span className="btn__end" aria-hidden="true"><IArrow size={16} /></span>
+            </motion.button>
+          </div>
         </div>
-      </div>}
+      )}
       <div className="wrap ftr__grid">
         <div className="ftr__brand">
-          <img src="/brand/Primary-White.svg" alt="Maksikon" width="600" height="88" loading="lazy" />
           <p>{t.brandLine}</p>
-          <p className="ftr__label">{t.labelLine}</p>
+          <ul className="ftr__langs" aria-label={t.langLabel}>
+            {LOCALES.map((x) => (
+              <li key={x}><Link to={P.home[x]} hrefLang={x} lang={x} aria-current={x === l ? 'true' : undefined}>{t.langName[x]}</Link></li>
+            ))}
+          </ul>
         </div>
         <div>
           <h2 className="ftr__h">{t.footer.contact}</h2>
@@ -362,19 +359,16 @@ function Footer({ band = true }: { band?: boolean }) {
             <li><Link to={P.candidates[l]}>{l === 'pl' ? 'Klauzula dla kandydatów' : l === 'en' ? 'Candidate notice' : 'Информация для кандидатов'}</Link></li>
             <li><button className="ftr__btn" onClick={openCookieSettings}>{t.footer.cookieSettings}</button></li>
           </ul>
-          <ul className="ftr__langs" aria-label={t.langLabel}>
-            {LOCALES.map((x) => (
-              <li key={x}><Link to={P.home[x]} hrefLang={x} lang={x} aria-current={x === l ? 'true' : undefined}>{t.langName[x]}</Link></li>
-            ))}
-          </ul>
         </div>
       </div>
       <div className="wrap ftr__legal">
-        <Monogram className="ftr__mono" />
         <p>
           <b>{c.name}</b>, {c.street}, {c.postal} {c.city} · {t.footer.nip} {c.nip} · {t.footer.regon} {c.regon}
         </p>
         <p suppressHydrationWarning>© {new Date().getFullYear()} Maksikon. {t.footer.rights}</p>
+      </div>
+      <div className="wrap ftr__mark" aria-hidden="true">
+        <img src="/brand/Wordmark-Grafit.svg" alt="" width="473" height="82" loading="lazy" />
       </div>
     </footer>
   )

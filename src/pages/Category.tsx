@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PriceTable, SplitPage } from '../components/page-bits'
 import Seo from '../components/Seo'
-import { IArrow, TRADE_ICON } from '../components/icons'
+import { IArrow } from '../components/icons'
 import { SITE_URL } from '../config'
 import { CATEGORIES, minPrice, tr } from '../data/site'
 import { useT } from '../i18n'
@@ -26,7 +26,6 @@ export default function Category({ slug }: { slug: string }) {
   ]
   const sameTrade = CATEGORIES.filter((c) => c.slug !== slug && c.trade === cat.trade)
   const others = CATEGORIES.filter((c) => c.trade !== cat.trade)
-  const Ico = TRADE_ICON[landing]
   const desc = tr(cat.description, l)
   return (
     <>
@@ -47,7 +46,6 @@ export default function Category({ slug }: { slug: string }) {
         <p className="pnotes__travel">{t.prices.travel(money(live.travel_fee ?? 50, l))}</p>
 
         <Link to={LP[landing][l]} className="tradelink">
-          <span className="tradelink__ico"><Ico size={22} /></span>
           <span className="tradelink__txt">
             <b>{t.trades[landing]}</b>
             <span>{t.tradeShort[landing]}</span>
