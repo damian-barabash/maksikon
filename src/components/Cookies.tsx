@@ -35,8 +35,14 @@ export function CookieBanner() {
   useEffect(() => {
     const c = store.get<Consent>(KEY)
     if (!c || c.v !== 1) {
-      const id = setTimeout(() => setOpen(true), 900) // don't fight the first paint
-      return () => clearTimeout(id)
+      // The hero (headline + form) must stay fully visible on every screen size,
+      // so show the compact banner only after the first scroll or after 20 s (no non-essential cookies before consent anyway).
+      const show = () => { if (window.scrollY > 160 || document.activeElement?.tagName !== 'TEXTAREA' && document.activeElement?.tagName !== 'INPUT') setOpen(true) }
+      const onScroll = () => { if (window.scrollY > 160) { setOpen(true); cleanup() } }
+      const id = setTimeout(show, 20000)
+      const cleanup = () => { clearTimeout(id); window.removeEventListener('scroll', onScroll) }
+      window.addEventListener('scroll', onScroll, { passive: true })
+      return cleanup
     }
     setA(c.analytics)
     setM(c.marketing)

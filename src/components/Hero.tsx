@@ -24,6 +24,9 @@ export default function Hero({ title, lead, photo = 'hero-lampa', photoAlt, crum
           <div className="hero__text">
             {crumbs}
             <h1 className="h1">{title}</h1>
+          </div>
+          {/* mobile: below the form (the form must fit the first screen); desktop: under the headline */}
+          <div className="hero__more">
             <p className="hero__lead">{lead}</p>
             <ul className="facts">
               {(points ?? t.hero.points).map((p) => <li key={p}>{p}</li>)}
