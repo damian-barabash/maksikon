@@ -20,7 +20,6 @@ const onestLatinExt = asset(/onest-latin-ext-wght-normal-[\w-]+\.woff2$/)
 const onestCyr = asset(/onest-cyrillic-wght-normal-[\w-]+\.woff2$/)
 const pre = (href) => (href ? `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>` : '')
 
-const today = new Date().toISOString().slice(0, 10)
 const urls = []
 for (const f of htmls) {
   let html = readFileSync(f, 'utf8')
@@ -31,23 +30,28 @@ for (const f of htmls) {
     html = html.replace('</title>', `</title>${links}`)
     writeFileSync(f, html)
   }
+  // <meta charset> must be within the first 1024 bytes (Head tags are injected before it) + preload the LCP hero photo
+  {
+    const before = html
+    html = html.replace(/<meta charset="UTF-8"\s*\/?>/i, '').replace('<head>', '<head><meta charset="UTF-8">')
+    const hero = html.match(/<img[^>]*fetchpriority="high"[^>]*>/)?.[0]
+    if (hero && !html.includes('rel="preload" as="image"')) {
+      const src = hero.match(/ src="([^"]+)"/)?.[1], set = hero.match(/ srcset="([^"]+)"/)?.[1], sizes = hero.match(/ sizes="([^"]+)"/)?.[1]
+      if (src) html = html.replace('</title>', `</title><link rel="preload" as="image" href="${src}"${set ? ` imagesrcset="${set}"` : ''}${sizes ? ` imagesizes="${sizes}"` : ''} fetchpriority="high">`)
+    }
+    if (html !== before) writeFileSync(f, html)
+  }
   const canon = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1]
   if (!canon || /<meta[^>]*name="robots" content="noindex/.test(html)) continue
   const alts = [...html.matchAll(/<link[^>]*rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => ({ l: m[1], href: m[2] }))
   urls.push({ loc: canon, alts })
 }
 urls.sort((a, b) => a.loc.localeCompare(b.loc))
-const prio = (u) => {
-  const p = u.replace(SITE, '')
-  if (p === '/' || p === '/en/' || p === '/ru/') return '1.0'
-  if (/-warszawa\/$|warsaw\/$|varshava\/$|^\/(cennik|en\/prices|ru\/ceny)\/$/.test(p)) return '0.9'
-  if (/^\/(elektryk|hydraulik|zlota-raczka)-/.test(p)) return '0.7'
-  return '0.6'
-}
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
-  .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${prio(u.loc)}</priority>\n${u.alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.l}" href="${a.href}"/>`).join('\n')}${u.alts.length ? '\n' : ''}  </url>`)
+  // no <lastmod>/<priority>: the site is rebuilt nightly, a daily-changing lastmod would be inaccurate (Google then ignores it); priority is ignored by Google
+  .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n${u.alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.l}" href="${a.href}"/>`).join('\n')}${u.alts.length ? '\n' : ''}  </url>`)
   .join('\n')}
 </urlset>
 `

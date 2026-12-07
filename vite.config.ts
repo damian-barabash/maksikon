@@ -13,6 +13,6 @@ export default defineConfig({
     dirStyle: 'nested',
     script: 'async',
     formatting: 'none',
-    beastiesOptions: { preload: 'swap', reduceInlineStyles: false },
+    beastiesOptions: { preload: 'swap', reduceInlineStyles: false, preloadFonts: false } // font preloads are added per language in tools/postbuild.mjs,
   },
 })

@@ -91,22 +91,13 @@ const TRADE_TYPE: Record<string, string> = { elektryk: 'Electrician', hydraulik:
 
 /** Trade landing (and local) page: Service with provider + offers. Electrician / Plumber / HousePainter subtype. */
 export function serviceNode(o: { url: string; name: string; serviceType: string; trade: string; description: string; cats: Category[]; l: Locale; area?: string }) {
+  // One real business (#business on every page). Local pages get a Service with areaServed — not a separate
+  // LocalBusiness per district with the same address (looks like fake locations to Google).
   return [
-    {
-      '@type': TRADE_TYPE[o.trade] ?? 'HomeAndConstructionBusiness',
-      '@id': `${o.url}#business`,
-      name: o.name,
-      url: o.url,
-      image: `${SITE_URL}/og/${o.trade === 'malowanie' ? 'remont' : o.trade}.png`,
-      parentOrganization: { '@id': ORG },
-      address: address(),
-      areaServed: o.area ? { '@type': 'Place', name: o.area } : areaServed(),
-      priceRange: priceRange(),
-      ...(SITE.phone ? { telephone: SITE.phone } : {}),
-    },
     {
       '@type': 'Service',
       '@id': `${o.url}#service`,
+      additionalType: `https://schema.org/${TRADE_TYPE[o.trade] ?? 'HomeAndConstructionBusiness'}`,
       name: o.name,
       serviceType: o.serviceType,
       description: o.description,
