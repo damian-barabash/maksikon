@@ -1,0 +1,2120 @@
+{
+ "email": null,
+ "phone": null,
+ "cities": [
+  {
+   "id": "7e6835f8-8309-4572-8c0b-c849a9c9d4ab",
+   "kind": "city",
+   "name": "Warszawa",
+   "slug": "warszawa",
+   "districts": [
+    {
+     "name": "Bemowo",
+     "slug": "bemowo"
+    },
+    {
+     "name": "Białołęka",
+     "slug": "bialoleka"
+    },
+    {
+     "name": "Bielany",
+     "slug": "bielany"
+    },
+    {
+     "name": "Mokotów",
+     "slug": "mokotow"
+    },
+    {
+     "name": "Ochota",
+     "slug": "ochota"
+    },
+    {
+     "name": "Praga-Południe",
+     "slug": "praga-poludnie"
+    },
+    {
+     "name": "Praga-Północ",
+     "slug": "praga-polnoc"
+    },
+    {
+     "name": "Rembertów",
+     "slug": "rembertow"
+    },
+    {
+     "name": "Śródmieście",
+     "slug": "srodmiescie"
+    },
+    {
+     "name": "Targówek",
+     "slug": "targowek"
+    },
+    {
+     "name": "Ursus",
+     "slug": "ursus"
+    },
+    {
+     "name": "Ursynów",
+     "slug": "ursynow"
+    },
+    {
+     "name": "Wawer",
+     "slug": "wawer"
+    },
+    {
+     "name": "Wesoła",
+     "slug": "wesola"
+    },
+    {
+     "name": "Wilanów",
+     "slug": "wilanow"
+    },
+    {
+     "name": "Włochy",
+     "slug": "wlochy"
+    },
+    {
+     "name": "Wola",
+     "slug": "wola"
+    },
+    {
+     "name": "Żoliborz",
+     "slug": "zoliborz"
+    }
+   ]
+  },
+  {
+   "id": "64fcca89-2869-410d-a268-9da31aa9ea20",
+   "kind": "suburb",
+   "name": "Piaseczno",
+   "slug": "piaseczno",
+   "districts": []
+  },
+  {
+   "id": "a2d8717e-a4f2-4d92-963b-358e1f976e72",
+   "kind": "suburb",
+   "name": "Pruszków",
+   "slug": "pruszkow",
+   "districts": []
+  },
+  {
+   "id": "fd7e9a5d-ab1b-433a-9a79-02a4e0442756",
+   "kind": "suburb",
+   "name": "Marki",
+   "slug": "marki",
+   "districts": []
+  },
+  {
+   "id": "5e378483-db35-4cda-b4ec-42d7f6c6f6ad",
+   "kind": "suburb",
+   "name": "Ząbki",
+   "slug": "zabki",
+   "districts": []
+  },
+  {
+   "id": "0a0382f7-cfeb-4637-a32e-3219544c98bf",
+   "kind": "suburb",
+   "name": "Łomianki",
+   "slug": "lomianki",
+   "districts": []
+  },
+  {
+   "id": "a9f4aa6e-987d-4d4a-86bc-7f60f5f1535c",
+   "kind": "suburb",
+   "name": "Józefów",
+   "slug": "jozefow",
+   "districts": []
+  },
+  {
+   "id": "6776d817-317d-4f6b-b068-dfc0bc17b036",
+   "kind": "suburb",
+   "name": "Konstancin-Jeziorna",
+   "slug": "konstancin-jeziorna",
+   "districts": []
+  },
+  {
+   "id": "51eeac1c-26fd-4208-a402-66d358c02927",
+   "kind": "suburb",
+   "name": "Legionowo",
+   "slug": "legionowo",
+   "districts": []
+  },
+  {
+   "id": "ef78ca03-4082-4a64-b5ba-4a7f31b9b1fc",
+   "kind": "suburb",
+   "name": "Otwock",
+   "slug": "otwock",
+   "districts": []
+  },
+  {
+   "id": "a245d316-9ec7-4d07-b27b-1e6714ec516e",
+   "kind": "suburb",
+   "name": "Kobyłka",
+   "slug": "kobylka",
+   "districts": []
+  },
+  {
+   "id": "e2f0b61d-9843-43c1-a6c2-acb613dd77a0",
+   "kind": "suburb",
+   "name": "Raszyn",
+   "slug": "raszyn",
+   "districts": []
+  },
+  {
+   "id": "c00db750-cdf4-4f11-ba7b-bde0a3b22db3",
+   "kind": "suburb",
+   "name": "Michałowice",
+   "slug": "michalowice",
+   "districts": []
+  },
+  {
+   "id": "24b07ea4-aa3e-405e-95ce-6fee52e928c6",
+   "kind": "suburb",
+   "name": "Ożarów Mazowiecki",
+   "slug": "ozarow-mazowiecki",
+   "districts": []
+  },
+  {
+   "id": "7a04a05e-4c65-43a6-b593-716a9b1fb3a4",
+   "kind": "suburb",
+   "name": "Sulejówek",
+   "slug": "sulejowek",
+   "districts": []
+  },
+  {
+   "id": "8f41fd19-f840-4aa8-aef6-92982b883bcf",
+   "kind": "suburb",
+   "name": "Piastów",
+   "slug": "piastow",
+   "districts": []
+  },
+  {
+   "id": "9098f6f7-5720-4c8b-9f56-923d69370c5a",
+   "kind": "suburb",
+   "name": "Lesznowola",
+   "slug": "lesznowola",
+   "districts": []
+  },
+  {
+   "id": "87839155-42d6-471a-8020-aa0b307c625c",
+   "kind": "suburb",
+   "name": "Jabłonna",
+   "slug": "jablonna",
+   "districts": []
+  },
+  {
+   "id": "703bb242-ac1f-46c8-8132-c1e7b41b3a72",
+   "kind": "suburb",
+   "name": "Wołomin",
+   "slug": "wolomin",
+   "districts": []
+  }
+ ],
+ "company": {
+  "nip": "9512594289",
+  "city": "Warszawa",
+  "name": "Maksym Yehorov Maksikon",
+  "regon": "528375783",
+  "postal": "02-786",
+  "street": "ul. Zamiany 18 lok. 46"
+ },
+ "categories": [
+  {
+   "id": "a716e838-3eb1-49ca-82b3-2b4c836e2274",
+   "icon": "zap",
+   "name": {
+    "en": "Electrical faults & diagnostics",
+    "pl": "Awarie i diagnostyka elektryczna",
+    "ru": "Аварии и диагностика электрики"
+   },
+   "slug": "awarie-elektryczne",
+   "trade": "elektryk",
+   "is_test": false,
+   "services": [
+    {
+     "id": "4956fc9a-655b-4640-9bb1-3fce47b83e46",
+     "code": 1,
+     "name": {
+      "en": "Fault diagnosis / locating the problem",
+      "pl": "Diagnostyka awarii / lokalizacja usterki",
+      "ru": "Диагностика неисправности / поиск поломки"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "a0a0d691-e57e-4a5e-b1ca-c57d05e25431",
+     "code": 2,
+     "name": {
+      "en": "No power in the flat (diagnosis)",
+      "pl": "Brak prądu w mieszkaniu (diagnostyka)",
+      "ru": "Нет света в квартире (диагностика)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "348422e2-9263-4133-89ea-de4fdce783de",
+     "code": 3,
+     "name": {
+      "en": "Fault repair (labour)",
+      "pl": "Usunięcie awarii (robocizna)",
+      "ru": "Устранение аварии (работа)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "35ea02c4-dc1b-4013-bf7a-ce57556b8beb",
+     "code": 4,
+     "name": {
+      "en": "Emergency electrician (daytime)",
+      "pl": "Pogotowie elektryczne / szybka pomoc (dzień)",
+      "ru": "Срочный электрик (днём)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "661f3ff2-f1e3-401a-b781-59fa3acdf382",
+     "code": 5,
+     "name": {
+      "en": "Urgent fault: night / weekend / after hours",
+      "pl": "Awaria pilna: noc / weekend / poza godzinami",
+      "ru": "Срочная авария: ночь / выходные"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 350,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "549813bf-7d41-421f-b851-0e25bf5eb447",
+     "code": 6,
+     "name": {
+      "en": "Short-circuit repair",
+      "pl": "Usuwanie / naprawa zwarcia instalacji",
+      "ru": "Устранение короткого замыкания"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "8c10af10-890c-4461-a08c-d32703661301",
+     "code": 7,
+     "name": {
+      "en": "Electrical installation repair in a flat",
+      "pl": "Naprawa instalacji elektrycznej w mieszkaniu",
+      "ru": "Ремонт электропроводки в квартире"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 300,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "063770d4-2030-4a38-bb60-58572b3eeebf",
+     "code": 8,
+     "name": {
+      "en": "Electrical installation repair in a house",
+      "pl": "Naprawa instalacji elektrycznej w domu",
+      "ru": "Ремонт электропроводки в доме"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 350,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "2da35edc-b316-4d0d-a7e9-25089701d349",
+     "code": 9,
+     "name": {
+      "en": "Electrician call-out (Warsaw)",
+      "pl": "Dojazd elektryka (Warszawa)",
+      "ru": "Выезд электрика (Варшава)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 50,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "ea5fdce9-bdcb-45ce-9808-c70acd5d4f0c",
+     "code": 10,
+     "name": {
+      "en": "Electrician hourly rate",
+      "pl": "Stawka godzinowa elektryka",
+      "ru": "Почасовая ставка электрика"
+     },
+     "unit": "godz",
+     "price_max": null,
+     "price_min": 130,
+     "extra_note": {},
+     "price_from": false
+    },
+    {
+     "id": "2a27dac3-8db5-488e-b41e-fddcd75782ac",
+     "code": 11,
+     "name": {
+      "en": "Site visit + quote",
+      "pl": "Wizja lokalna + wycena",
+      "ru": "Выезд на осмотр + смета"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 100,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "d968b86a-aa9f-4253-a3b2-e64e60161bc0",
+   "icon": "shield",
+   "name": {
+    "en": "Fuse boxes & protection",
+    "pl": "Rozdzielnice i zabezpieczenia",
+    "ru": "Щитки и автоматы"
+   },
+   "slug": "rozdzielnice",
+   "trade": "elektryk",
+   "is_test": false,
+   "services": [
+    {
+     "id": "bf3e69bc-07bc-420c-95a4-91fcd7261966",
+     "code": 12,
+     "name": {
+      "en": "Fuse / breaker replacement",
+      "pl": "Wymiana bezpiecznika / zabezpieczenia w rozdzielnicy",
+      "ru": "Замена автомата в щитке"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 130,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "8240542c-bbc3-49a5-b51f-c04bff430a0f",
+     "code": 13,
+     "name": {
+      "en": "Installing a protective device (RCD/RCBO/SPD) – 1 pc",
+      "pl": "Montaż zabezpieczenia (RCD/RCBO/SPD) – 1 szt.",
+      "ru": "Установка защиты (УЗО/дифавтомат/УЗИП) – 1 шт."
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 130,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "49db0c1b-1b25-46e0-a363-b571664f5bc1",
+     "code": 14,
+     "name": {
+      "en": "Replacing cartridge fuses",
+      "pl": "Wymiana bezpieczników topikowych",
+      "ru": "Замена плавких предохранителей"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 130,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "a0ea8723-d839-43d4-8f18-e22f1d6f9f01",
+     "code": 15,
+     "name": {
+      "en": "RCD installation / replacement",
+      "pl": "Montaż / wymiana wyłącznika różnicowoprądowego RCD",
+      "ru": "Установка / замена УЗО"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "683bc804-18cb-463e-b50e-bda42bfbae20",
+     "code": 16,
+     "name": {
+      "en": "Surge protector (SPD) installation",
+      "pl": "Montaż ogranicznika przepięć SPD",
+      "ru": "Установка УЗИП"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 280,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "c116df83-2f7b-4403-a658-22205b590820",
+     "code": 17,
+     "name": {
+      "en": "Pre-meter protection installation",
+      "pl": "Zabezpieczenia przedlicznikowe (montaż)",
+      "ru": "Установка защиты перед счётчиком"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "5b16daa9-1e8b-46e9-8702-58853b863567",
+     "code": 18,
+     "name": {
+      "en": "Fuse box extension / tidying (labour)",
+      "pl": "Rozbudowa / porządkowanie rozdzielnicy (robocizna)",
+      "ru": "Расширение / наведение порядка в щитке"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 450,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "9dee5fc4-ce82-4fb1-af6c-eec5ace77845",
+     "code": 19,
+     "name": {
+      "en": "Fuse box upgrade",
+      "pl": "Modernizacja rozdzielnicy",
+      "ru": "Модернизация щитка"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 700,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "07735595-ab06-4d8d-b9ec-8633d8fe27d2",
+     "code": 20,
+     "name": {
+      "en": "Fuse box installation (labour)",
+      "pl": "Montaż rozdzielnicy (robocizna)",
+      "ru": "Монтаж щитка (работа)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 900,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "7d8adad6-3335-4607-86a3-9c67b5b1b99f",
+     "code": 21,
+     "name": {
+      "en": "Replacing an old fuse board in a flat",
+      "pl": "Wymiana starej tablicy bezpiecznikowej / rozdzielnicy w mieszkaniu",
+      "ru": "Замена старого щитка в квартире"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 1200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "6518d910-9a23-428c-b3bb-baefdfdf88c4",
+     "code": 22,
+     "name": {
+      "en": "Fuse box connection",
+      "pl": "Podłączenie rozdzielnicy",
+      "ru": "Подключение щитка"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 450,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "cbc77539-8bc9-4cfb-9916-9667462229c4",
+     "code": 23,
+     "name": {
+      "en": "Large switchboard",
+      "pl": "Duża rozdzielnica",
+      "ru": "Большой распределительный щит"
+     },
+     "unit": "wycena",
+     "price_max": null,
+     "price_min": null,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "2cb1bff5-95a2-457d-8bc9-b2ab0aad4392",
+     "code": 24,
+     "name": {
+      "en": "Labelling circuits in the fuse box",
+      "pl": "Oznakowanie i opis obwodów w rozdzielnicy",
+      "ru": "Маркировка и подпись цепей в щитке"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "fe89cc45-3946-4af5-bf56-4e7929b0cb65",
+   "icon": "plug",
+   "name": {
+    "en": "Sockets & switches",
+    "pl": "Gniazdka i włączniki",
+    "ru": "Розетки и выключатели"
+   },
+   "slug": "gniazdka-wlaczniki",
+   "trade": "elektryk",
+   "is_test": false,
+   "services": [
+    {
+     "id": "99f90d64-50ad-479b-ad49-412b3d0d566f",
+     "code": 25,
+     "name": {
+      "en": "Socket installation / replacement (1 pc)",
+      "pl": "Montaż / wymiana gniazdka (1 szt.)",
+      "ru": "Установка / замена розетки (1 шт.)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 80,
+     "extra_note": {},
+     "price_from": false
+    },
+    {
+     "id": "f59e4e82-3456-4f68-8dc6-0f6e7f19a4b8",
+     "code": 26,
+     "name": {
+      "en": "Several sockets or switches (per pc)",
+      "pl": "Montaż kilku gniazdek lub włączników (za szt.)",
+      "ru": "Несколько розеток или выключателей (за шт.)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 60,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "3f7ccc47-71aa-4857-a39f-bb1f65ea0f4c",
+     "code": 27,
+     "name": {
+      "en": "Double socket installation",
+      "pl": "Montaż gniazdka podwójnego",
+      "ru": "Установка двойной розетки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 90,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "4e7d488e-6519-425a-82e5-74961bf5f3c5",
+     "code": 28,
+     "name": {
+      "en": "Light switch installation / replacement",
+      "pl": "Montaż / wymiana włącznika światła",
+      "ru": "Установка / замена выключателя"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 65,
+     "extra_note": {},
+     "price_from": false
+    },
+    {
+     "id": "6501f9e8-ee48-4259-ad86-917405f4c9bf",
+     "code": 29,
+     "name": {
+      "en": "Moving a socket",
+      "pl": "Przeniesienie gniazdka",
+      "ru": "Перенос розетки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 220,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "3b1a4e12-8c24-4bb8-b374-a9e64747f9b3",
+     "code": 30,
+     "name": {
+      "en": "400V power socket installation",
+      "pl": "Montaż gniazda siłowego 400V",
+      "ru": "Установка силовой розетки 400В"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "2b64921e-bdf0-4d4b-9f64-37ced85d7c44",
+     "code": 31,
+     "name": {
+      "en": "RJ45 network socket installation",
+      "pl": "Montaż gniazda internetowego RJ45",
+      "ru": "Установка интернет-розетки RJ45"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 100,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "1be374df-df48-4181-b52e-127e4d5fccfa",
+     "code": 32,
+     "name": {
+      "en": "TV / SAT socket installation",
+      "pl": "Montaż gniazda RTV / SAT",
+      "ru": "Установка ТВ / SAT розетки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 100,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "5d2d0aaa-b1d9-4e5c-b0a5-dc837ba63fae",
+     "code": 33,
+     "name": {
+      "en": "Dimmer / two-way / intermediate switch",
+      "pl": "Montaż ściemniacza / włącznika schodowego lub krzyżowego",
+      "ru": "Диммер / проходной или перекрёстный выключатель"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 100,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "19507614-c61a-4f15-9150-9f35012bf178",
+     "code": 34,
+     "name": {
+      "en": "USB socket installation",
+      "pl": "Montaż gniazda z USB",
+      "ru": "Установка розетки с USB"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 100,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "15d4ffe4-d97c-4133-ab8b-02c715cadc3d",
+     "code": 35,
+     "name": {
+      "en": "Outdoor IP44 socket installation",
+      "pl": "Montaż gniazda zewnętrznego IP44",
+      "ru": "Установка уличной розетки IP44"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 140,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "5601d771-d986-49cf-9e28-c8fce7338c06",
+   "icon": "cable",
+   "name": {
+    "en": "New electrical points",
+    "pl": "Nowe punkty elektryczne",
+    "ru": "Новые электроточки"
+   },
+   "slug": "punkty-elektryczne",
+   "trade": "elektryk",
+   "is_test": false,
+   "services": [
+    {
+     "id": "7aeba550-5e29-4463-b88b-2480af5528eb",
+     "code": 36,
+     "name": {
+      "en": "New electrical point (socket / switch / light)",
+      "pl": "Nowy punkt elektryczny (gniazdo / włącznik / oświetlenie)",
+      "ru": "Новая электроточка (розетка / выключатель / свет)"
+     },
+     "unit": "punkt",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "9c26db2d-7038-4741-91e6-4ab183d24ed4",
+     "code": 37,
+     "name": {
+      "en": "Dedicated point for an appliance",
+      "pl": "Punkt dedykowany pod urządzenie",
+      "ru": "Выделенная точка под прибор"
+     },
+     "unit": "punkt",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "b88ae4ae-56cf-443c-85ce-2dd193069411",
+     "code": 38,
+     "name": {
+      "en": "Three-phase point",
+      "pl": "Punkt trójfazowy",
+      "ru": "Трёхфазная точка"
+     },
+     "unit": "punkt",
+     "price_max": null,
+     "price_min": 300,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "2336d1bd-a1fd-4d00-8405-6063079ecef9",
+   "icon": "lamp",
+   "name": {
+    "en": "Lighting",
+    "pl": "Oświetlenie",
+    "ru": "Освещение"
+   },
+   "slug": "oswietlenie",
+   "trade": "elektryk",
+   "is_test": false,
+   "services": [
+    {
+     "id": "13482f68-7aa5-49d2-9c96-7aaee499e453",
+     "code": 39,
+     "name": {
+      "en": "Ceiling lamp installation (incl. LED)",
+      "pl": "Montaż lampy sufitowej / plafonu (w tym LED)",
+      "ru": "Монтаж потолочного светильника (вкл. LED)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 120,
+     "extra_note": {},
+     "price_from": false
+    },
+    {
+     "id": "3213e59c-8dd9-4023-8e0e-a6225f36e85d",
+     "code": 40,
+     "name": {
+      "en": "Chandelier installation",
+      "pl": "Montaż żyrandola",
+      "ru": "Монтаж люстры"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "8d0c200a-4356-40e9-bcf6-d903435eaf94",
+     "code": 41,
+     "name": {
+      "en": "Wall light installation",
+      "pl": "Montaż kinkietu",
+      "ru": "Монтаж бра"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 120,
+     "extra_note": {},
+     "price_from": false
+    },
+    {
+     "id": "0d02608f-cb54-4539-b054-2b163723fb7b",
+     "code": 42,
+     "name": {
+      "en": "LED lighting installation",
+      "pl": "Montaż oświetlenia LED",
+      "ru": "Монтаж LED-освещения"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 160,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "bd6ee138-6094-4802-9692-5e3a18092aed",
+     "code": 43,
+     "name": {
+      "en": "LED strip installation",
+      "pl": "Instalacja taśmy LED",
+      "ru": "Установка LED-ленты"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "380f06e5-c6b3-43d0-9e48-35dd6b38541f",
+     "code": 44,
+     "name": {
+      "en": "LED strip mounting (per metre)",
+      "pl": "Montaż taśmy LED (za mb)",
+      "ru": "Монтаж LED-ленты (за метр)"
+     },
+     "unit": "mb",
+     "price_max": null,
+     "price_min": 45,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "5bdd960e-f74a-49dd-89c1-14188408420b",
+     "code": 45,
+     "name": {
+      "en": "Garden lighting installation",
+      "pl": "Montaż oświetlenia ogrodowego",
+      "ru": "Монтаж садового освещения"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 220,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "7b0d6081-50ab-4bcd-9499-9deba14b775f",
+     "code": 46,
+     "name": {
+      "en": "Motion sensor installation",
+      "pl": "Montaż czujnika ruchu do światła",
+      "ru": "Установка датчика движения"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "f211d360-f85a-4256-abc5-256fcd2201b7",
+     "code": 47,
+     "name": {
+      "en": "LED lighting repair (incl. flickering)",
+      "pl": "Naprawa oświetlenia LED (w tym migające)",
+      "ru": "Ремонт LED-освещения (в т.ч. мигает)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "89f8e76e-4bc0-484d-af5e-f82e4ead3740",
+     "code": 48,
+     "name": {
+      "en": "Ceiling fan with light installation",
+      "pl": "Montaż wentylatora sufitowego z oświetleniem",
+      "ru": "Монтаж потолочного вентилятора со светом"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 350,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "9658bd88-94b8-4a67-90a5-c98053486c8b",
+     "code": 49,
+     "name": {
+      "en": "Bathroom fan installation",
+      "pl": "Montaż wentylatora łazienkowego",
+      "ru": "Монтаж вентилятора в ванной"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "5212b21d-21d8-4e25-87f6-f6a0ea054ec5",
+     "code": 50,
+     "name": {
+      "en": "Dusk relay / timer installation",
+      "pl": "Montaż przekaźnika zmierzchowego / zegara sterującego",
+      "ru": "Установка сумеречного реле / таймера"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "e7b99a60-ea17-44e9-8398-95a8aadb8510",
+     "code": 51,
+     "name": {
+      "en": "Light bulb replacement",
+      "pl": "Wymiana żarówki",
+      "ru": "Замена лампочки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 40,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "0072f9db-5c98-475f-9d45-653863fb9b96",
+     "code": 52,
+     "name": {
+      "en": "Transformer / power supply replacement",
+      "pl": "Wymiana transformatora / zasilacza",
+      "ru": "Замена трансформатора / блока питания"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "1511c653-62c1-436f-a8ec-2ace1c2d9c86",
+   "icon": "oven",
+   "name": {
+    "en": "Appliance connections",
+    "pl": "Podłączenia AGD i urządzeń",
+    "ru": "Подключение техники"
+   },
+   "slug": "podlaczenia-agd",
+   "trade": "elektryk",
+   "is_test": false,
+   "services": [
+    {
+     "id": "9307b1b0-f6f2-48fa-a8e6-087e48ae5fb2",
+     "code": 53,
+     "name": {
+      "en": "Induction hob connection",
+      "pl": "Podłączenie płyty indukcyjnej",
+      "ru": "Подключение индукционной плиты"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "cdce6dd1-2a80-43bb-88f9-0e887e53162c",
+     "code": 54,
+     "name": {
+      "en": "Oven connection",
+      "pl": "Podłączenie piekarnika",
+      "ru": "Подключение духовки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "10345a35-e1b3-4394-bd39-0c6ff8f8de35",
+     "code": 55,
+     "name": {
+      "en": "Electric cooker connection",
+      "pl": "Podłączenie kuchni elektrycznej",
+      "ru": "Подключение электроплиты"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 220,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "1d7bb9c3-e09a-431f-9ac3-00b6041c314a",
+     "code": 56,
+     "name": {
+      "en": "Water heater / boiler connection",
+      "pl": "Podłączenie podgrzewacza wody / bojlera",
+      "ru": "Подключение бойлера"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "abdcb75b-7564-4002-9d33-76e86be20ff2",
+     "code": 57,
+     "name": {
+      "en": "Cooker hood connection",
+      "pl": "Podłączenie okapu kuchennego",
+      "ru": "Подключение вытяжки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "1e7c27dc-6bbd-4805-a769-3c121ceea7dc",
+     "code": 58,
+     "name": {
+      "en": "Three-phase appliance connection",
+      "pl": "Podłączenie urządzenia 3-fazowego",
+      "ru": "Подключение трёхфазного прибора"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 320,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "84c4887f-65ab-47a5-a7a3-617a1487a5d6",
+     "code": 59,
+     "name": {
+      "en": "Dedicated circuit",
+      "pl": "Dedykowany obwód",
+      "ru": "Отдельная линия"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 500,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "9cdb888a-65dc-4ea5-80f6-aab082dd9bfc",
+     "code": 60,
+     "name": {
+      "en": "Dishwasher / washer / fridge connection (electrical)",
+      "pl": "Podłączenie zmywarki / pralki / lodówki (elektryka)",
+      "ru": "Подключение посудомойки / стиралки / холодильника (электрика)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "a53a9a58-79ed-4326-93bd-a15bbba26e09",
+     "code": 61,
+     "name": {
+      "en": "Air conditioner connection (electrical part)",
+      "pl": "Podłączenie klimatyzatora (część elektryczna)",
+      "ru": "Подключение кондиционера (электрика)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 280,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "db05ab47-41b2-4a77-93cf-62ab1b203ec6",
+     "code": 62,
+     "name": {
+      "en": "Underfloor heating thermostat installation",
+      "pl": "Montaż termostatu / sterownika ogrzewania podłogowego",
+      "ru": "Установка терморегулятора тёплого пола"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 220,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "1a2f4f82-aadb-424b-ba86-e020bf464521",
+     "code": 63,
+     "name": {
+      "en": "Blinds / gate motor connection",
+      "pl": "Podłączenie rolet / napędu bramy",
+      "ru": "Подключение рольставней / привода ворот"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "a4a7c0bc-d10d-4dbf-9649-16a66369a1c0",
+   "icon": "ruler",
+   "name": {
+    "en": "Wiring & wall chasing",
+    "pl": "Przewody i bruzdowanie",
+    "ru": "Проводка и штробление"
+   },
+   "slug": "przewody-bruzdowanie",
+   "trade": "elektryk",
+   "is_test": false,
+   "services": [
+    {
+     "id": "758a0318-2112-46a9-9bbf-c8a332538477",
+     "code": 64,
+     "name": {
+      "en": "Cable laying",
+      "pl": "Układanie przewodu",
+      "ru": "Прокладка кабеля"
+     },
+     "unit": "mb",
+     "price_max": null,
+     "price_min": 25,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "a2f9e69c-3a7b-429a-8a4b-3b67ebe41769",
+     "code": 65,
+     "name": {
+      "en": "Cable in conduit",
+      "pl": "Przewód w peszlu",
+      "ru": "Кабель в гофре"
+     },
+     "unit": "mb",
+     "price_max": null,
+     "price_min": 30,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "d2ff10e8-8819-47c7-8d1c-b18cdbca9b39",
+     "code": 66,
+     "name": {
+      "en": "Wall chase in brick / block / aerated concrete",
+      "pl": "Bruzda w cegle / pustaku / gazobetonie",
+      "ru": "Штроба в кирпиче / блоке / газобетоне"
+     },
+     "unit": "mb",
+     "price_max": null,
+     "price_min": 40,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "e94a95da-132f-4074-9efe-835cce21c90f",
+     "code": 67,
+     "name": {
+      "en": "Wall chase in concrete",
+      "pl": "Bruzda w betonie",
+      "ru": "Штроба в бетоне"
+     },
+     "unit": "mb",
+     "price_max": null,
+     "price_min": 55,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "afc5f33e-56a9-40de-9d47-396afcc5913c",
+     "code": 68,
+     "name": {
+      "en": "Wall chase in monolithic concrete",
+      "pl": "Bruzda w monolicie",
+      "ru": "Штроба в монолите"
+     },
+     "unit": "mb",
+     "price_max": null,
+     "price_min": 65,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "2766d37b-7710-4b5e-b10a-54c90084488f",
+     "code": 69,
+     "name": {
+      "en": "Cable trunking installation",
+      "pl": "Montaż listwy kablowej",
+      "ru": "Монтаж кабель-канала"
+     },
+     "unit": "mb",
+     "price_max": null,
+     "price_min": 35,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "964b9e1c-bec0-4367-8fb6-3dd91c16fe4f",
+     "code": 70,
+     "name": {
+      "en": "Drilling socket boxes (aerated 180 · brick 200 · concrete 250)",
+      "pl": "Wiercenie puszek (gazobeton 180 · cegła 200 · beton 250)",
+      "ru": "Сверление подрозетников (газобетон 180 · кирпич 200 · бетон 250)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "a637a0da-63f9-4a04-9a7e-52f2676d3c20",
+     "code": 71,
+     "name": {
+      "en": "Full rewiring of a flat (labour)",
+      "pl": "Wymiana instalacji elektrycznej w mieszkaniu (robocizna, kompleksowo)",
+      "ru": "Полная замена проводки в квартире (работа)"
+     },
+     "unit": "m2",
+     "price_max": null,
+     "price_min": 160,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "c21a09fb-5c68-476d-b40c-3b40acbd9277",
+     "code": 72,
+     "name": {
+      "en": "Lightning protection system",
+      "pl": "Instalacja odgromowa",
+      "ru": "Молниезащита"
+     },
+     "unit": "wycena",
+     "price_max": null,
+     "price_min": null,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "c955b3c9-cf85-4dc1-8a3f-933a6bee041f",
+   "icon": "car",
+   "name": {
+    "en": "EV chargers",
+    "pl": "Ładowarki EV",
+    "ru": "Зарядки для электромобилей"
+   },
+   "slug": "ladowarki-ev",
+   "trade": "elektryk",
+   "is_test": false,
+   "services": [
+    {
+     "id": "09204ff1-ab11-4d43-864e-6946af8194e3",
+     "code": 73,
+     "name": {
+      "en": "Installation audit for a wallbox",
+      "pl": "Audyt instalacji pod wallbox",
+      "ru": "Аудит проводки под wallbox"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 400,
+     "extra_note": {},
+     "price_from": false
+    },
+    {
+     "id": "1ac2d63f-1d08-425a-9571-0628c0ffebaf",
+     "code": 74,
+     "name": {
+      "en": "Wallbox mounting & connection (customer's device)",
+      "pl": "Montaż i podłączenie wallboxa (urządzenie klienta)",
+      "ru": "Монтаж и подключение wallbox (устройство клиента)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 650,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "81abe115-301b-4425-a668-b534fdc49afa",
+     "code": 75,
+     "name": {
+      "en": "Power circuit for a wallbox (with materials)",
+      "pl": "Instalacja obwodu zasilania pod wallbox (z materiałem)",
+      "ru": "Линия питания под wallbox (с материалом)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 2300,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "f5646005-01f3-454a-96d2-3ab511713c74",
+   "icon": "droplet",
+   "name": {
+    "en": "Plumbing",
+    "pl": "Hydraulika",
+    "ru": "Сантехника"
+   },
+   "slug": "hydraulik",
+   "trade": "hydraulik",
+   "is_test": false,
+   "services": [
+    {
+     "id": "14115d6d-3d2e-4cb1-9fbb-937e69811535",
+     "code": 76,
+     "name": {
+      "en": "Kitchen / basin tap replacement",
+      "pl": "Wymiana baterii kuchennej / umywalkowej",
+      "ru": "Замена смесителя на кухне / в раковине"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "38338dd1-b833-4ac0-b3d4-a41a75672548",
+     "code": 77,
+     "name": {
+      "en": "Bath / shower mixer replacement",
+      "pl": "Wymiana baterii wannowej / prysznicowej",
+      "ru": "Замена смесителя для ванны / душа"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 280,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "85b8638a-459a-44d6-922c-4750f53bc536",
+     "code": 78,
+     "name": {
+      "en": "Basin trap replacement",
+      "pl": "Wymiana syfonu umywalkowego",
+      "ru": "Замена сифона раковины"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "30379ef1-03f4-4b67-8bf1-cfdccd80cc32",
+     "code": 79,
+     "name": {
+      "en": "Kitchen sink trap replacement",
+      "pl": "Wymiana syfonu kuchennego",
+      "ru": "Замена кухонного сифона"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 220,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "756ccdfb-37f9-4a92-8e21-8360ec70e602",
+     "code": 80,
+     "name": {
+      "en": "Washing machine / dishwasher plumbing",
+      "pl": "Podłączenie pralki / zmywarki (woda)",
+      "ru": "Подключение стиралки / посудомойки (вода)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "605c22e3-a68e-4134-8b28-bff31135e630",
+     "code": 81,
+     "name": {
+      "en": "Angle valve replacement",
+      "pl": "Wymiana zaworu kątowego",
+      "ru": "Замена углового крана"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "afbdbac5-6541-43bb-a7eb-097cf3f4ab35",
+     "code": 82,
+     "name": {
+      "en": "Toilet cistern repair",
+      "pl": "Naprawa spłuczki WC",
+      "ru": "Ремонт бачка унитаза"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "93742e87-a540-421c-90c2-9c64b3bccdd7",
+     "code": 83,
+     "name": {
+      "en": "Cistern mechanism replacement (fill / flush valve)",
+      "pl": "Wymiana mechanizmu spłuczki (zawór napełniający / spustowy)",
+      "ru": "Замена механизма бачка"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 220,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "1396e00e-100b-43c0-b3eb-d98d03bb23c6",
+     "code": 84,
+     "name": {
+      "en": "Fixing a small leak",
+      "pl": "Usunięcie drobnego przecieku",
+      "ru": "Устранение небольшой протечки"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "d9061a46-e58e-4f3b-879a-35d1534f0ae4",
+     "code": 85,
+     "name": {
+      "en": "Drain unblocking",
+      "pl": "Udrażnianie odpływu",
+      "ru": "Прочистка слива"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "ec49c90e-76e3-4ae6-b1f5-9b26c0906928",
+     "code": 86,
+     "name": {
+      "en": "Bathtub installation (standard)",
+      "pl": "Montaż wanny (standardowy zakres)",
+      "ru": "Установка ванны (стандарт)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 700,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "3a68f58e-d0ff-4f76-98f3-37828515226e",
+     "code": 87,
+     "name": {
+      "en": "Re-sealing silicone (bath / basin)",
+      "pl": "Wymiana silikonu z usunięciem starego (wanna / umywalka)",
+      "ru": "Замена силикона (ванна / раковина)"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "727eb276-acde-43bb-a989-8f9c87f1f4ae",
+     "code": 88,
+     "name": {
+      "en": "Toilet seat replacement",
+      "pl": "Wymiana siedziska WC",
+      "ru": "Замена сиденья унитаза"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 100,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "4e5b495a-dd56-4107-ad03-059ee0a1e4f3",
+     "code": 89,
+     "name": {
+      "en": "Shower cabin roller replacement",
+      "pl": "Wymiana rolek kabiny prysznicowej",
+      "ru": "Замена роликов душевой кабины"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "6d93d9e5-ed01-4d2e-ba8e-cef3acedb80a",
+     "code": 90,
+     "name": {
+      "en": "Plumbing fault diagnosis",
+      "pl": "Diagnoza usterki hydraulicznej",
+      "ru": "Диагностика сантехнической неисправности"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "79e1adbd-2906-4145-98b3-c5587cbedf68",
+     "code": 91,
+     "name": {
+      "en": "Washbasin installation",
+      "pl": "Montaż umywalki",
+      "ru": "Установка раковины"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 280,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "6e007f0c-5313-4981-8154-ca543042f6ca",
+     "code": 92,
+     "name": {
+      "en": "Radiator installation",
+      "pl": "Montaż grzejnika",
+      "ru": "Установка радиатора"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 350,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "1500d70c-3ea0-4202-86db-2807bd2d0963",
+     "code": 93,
+     "name": {
+      "en": "Water / drain point installation",
+      "pl": "Instalacja punktu wod-kan",
+      "ru": "Установка точки водоснабжения / канализации"
+     },
+     "unit": "punkt",
+     "price_max": null,
+     "price_min": 230,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "6aca035c-7de4-4cb3-ac2c-1aea5d41a22d",
+   "icon": "wrench",
+   "name": {
+    "en": "Handyman",
+    "pl": "Złota rączka",
+    "ru": "Мастер на час"
+   },
+   "slug": "zlota-raczka",
+   "trade": "zlota-raczka",
+   "is_test": false,
+   "services": [
+    {
+     "id": "f42c2e59-930a-4b4e-aebd-f84cd903b463",
+     "code": 94,
+     "name": {
+      "en": "Small home repairs – hourly",
+      "pl": "Drobne naprawy domowe – rozliczenie godzinowe",
+      "ru": "Мелкий ремонт по дому – почасово"
+     },
+     "unit": "godz",
+     "price_max": null,
+     "price_min": 120,
+     "extra_note": {},
+     "price_from": false
+    },
+    {
+     "id": "bba387ef-0ea1-4a8e-8aaa-07e0adebf255",
+     "code": 95,
+     "name": {
+      "en": "Removing & installing fittings",
+      "pl": "Demontaż i montaż wyposażenia",
+      "ru": "Демонтаж и монтаж оборудования"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 120,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "81b605e8-9c1c-4930-99f9-5af00ab91ba9",
+     "code": 96,
+     "name": {
+      "en": "Buying parts incl. trip to the shop",
+      "pl": "Zakup części z dojazdem do sklepu",
+      "ru": "Покупка деталей с поездкой в магазин"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 60,
+     "extra_note": {
+      "en": "+ cost of parts",
+      "pl": "+ koszt części",
+      "ru": "+ стоимость деталей"
+     },
+     "price_from": true
+    },
+    {
+     "id": "1ede7045-ecee-4eee-93c8-8b4d13a735bb",
+     "code": 97,
+     "name": {
+      "en": "Shelf mounting",
+      "pl": "Montaż półki",
+      "ru": "Монтаж полки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 120,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "a005feb7-c7db-4498-a912-ac4672ff26f3",
+     "code": 98,
+     "name": {
+      "en": "Curtain rail mounting",
+      "pl": "Montaż karnisza",
+      "ru": "Монтаж карниза"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "9deb2876-c61d-43d8-9f82-211a2dd89034",
+     "code": 99,
+     "name": {
+      "en": "Hanging pictures & mirrors",
+      "pl": "Wieszanie obrazów i luster",
+      "ru": "Вешаем картины и зеркала"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 100,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "b667dac8-d957-46ab-b017-ad4e663cc398",
+     "code": 100,
+     "name": {
+      "en": "TV bracket mounting",
+      "pl": "Montaż uchwytu TV",
+      "ru": "Монтаж кронштейна для ТВ"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "63eb7ec3-692c-4c33-a26c-523679b06beb",
+     "code": 101,
+     "name": {
+      "en": "Wall-mounting a TV",
+      "pl": "Montaż telewizora na ścianie",
+      "ru": "Повесить телевизор на стену"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 200,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "ffe35ff2-df81-4cc1-9b13-9c4a64d79d18",
+     "code": 102,
+     "name": {
+      "en": "Hiding TV cables in the wall",
+      "pl": "Ukrycie przewodów TV w ścianie",
+      "ru": "Спрятать провода ТВ в стену"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "82f4779e-1813-4a70-8fa1-68856e50b8f1",
+     "code": 103,
+     "name": {
+      "en": "Wall cabinet mounting",
+      "pl": "Montaż szafki ściennej",
+      "ru": "Монтаж навесного шкафчика"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "1c5aae55-4e06-4390-827b-560e036aa9dd",
+     "code": 104,
+     "name": {
+      "en": "Mounting holders & hooks",
+      "pl": "Montaż uchwytów i wieszaków",
+      "ru": "Монтаж держателей и крючков"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 100,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "80679437-9893-4953-a267-f152fca75fef",
+     "code": 105,
+     "name": {
+      "en": "Door handle replacement",
+      "pl": "Wymiana klamki drzwiowej",
+      "ru": "Замена дверной ручки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 130,
+     "extra_note": {},
+     "price_from": false
+    },
+    {
+     "id": "10573497-f443-4ba1-9418-815dd04970e7",
+     "code": 106,
+     "name": {
+      "en": "Interior door adjustment",
+      "pl": "Regulacja drzwi wewnętrznych",
+      "ru": "Регулировка межкомнатной двери"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 140,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "a0df74ee-ddfc-4884-acf5-e51c2671b9aa",
+     "code": 107,
+     "name": {
+      "en": "Lock / cylinder replacement",
+      "pl": "Wymiana zamka lub wkładki",
+      "ru": "Замена замка или личинки"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "21807884-1715-4fbc-8c7a-00b042b11a1b",
+     "code": 108,
+     "name": {
+      "en": "Assembling small furniture",
+      "pl": "Składanie małych mebli",
+      "ru": "Сборка небольшой мебели"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 180,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "7d8c8706-fd0f-4697-8318-7f8da16361c0",
+     "code": 109,
+     "name": {
+      "en": "Cleaning ventilation / AC filters",
+      "pl": "Czyszczenie filtrów wentylacji / klimatyzacji",
+      "ru": "Чистка фильтров вентиляции / кондиционера"
+     },
+     "unit": "punkt",
+     "price_max": null,
+     "price_min": 90,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "d650a0db-6ecd-4d32-ad61-6429a3cbecb6",
+   "icon": "paint",
+   "name": {
+    "en": "Painting & plastering",
+    "pl": "Malowanie i gładzie",
+    "ru": "Покраска и шпаклёвка"
+   },
+   "slug": "malowanie",
+   "trade": "remont",
+   "is_test": true,
+   "services": [
+    {
+     "id": "beb9f488-97e0-4f41-ad0a-61654b139bf0",
+     "code": 901,
+     "name": {
+      "en": "Painting walls & ceilings (2 coats)",
+      "pl": "Malowanie ścian i sufitów (2 warstwy)",
+      "ru": "Покраска стен и потолков (2 слоя)"
+     },
+     "unit": "m2",
+     "price_max": null,
+     "price_min": 18,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "aa9c95c6-9d42-43fe-99d3-150986ff58f4",
+     "code": 902,
+     "name": {
+      "en": "Priming walls",
+      "pl": "Gruntowanie ścian",
+      "ru": "Грунтовка стен"
+     },
+     "unit": "m2",
+     "price_max": null,
+     "price_min": 6,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "c168239d-979e-4bb3-8e39-b2a3b1ec561c",
+     "code": 903,
+     "name": {
+      "en": "Skim coating / plastering",
+      "pl": "Szpachlowanie / gładź",
+      "ru": "Шпаклёвка / финишная шпаклёвка"
+     },
+     "unit": "m2",
+     "price_max": null,
+     "price_min": 30,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "c7d62b40-ca01-4011-9e10-c8cb8affc70a",
+     "code": 904,
+     "name": {
+      "en": "Painting a door (1 leaf)",
+      "pl": "Malowanie drzwi (1 skrzydło)",
+      "ru": "Покраска двери (1 полотно)"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "d335bbc5-8ac9-4b47-9ac5-123395014299",
+   "icon": "grid",
+   "name": {
+    "en": "Tiles & flooring",
+    "pl": "Płytki i panele",
+    "ru": "Плитка и ламинат"
+   },
+   "slug": "plytki-panele",
+   "trade": "remont",
+   "is_test": true,
+   "services": [
+    {
+     "id": "ff1e009a-debd-40ac-953a-8b917d406f0e",
+     "code": 905,
+     "name": {
+      "en": "Laying wall / floor tiles",
+      "pl": "Układanie płytek ściennych / podłogowych",
+      "ru": "Укладка плитки на стену / пол"
+     },
+     "unit": "m2",
+     "price_max": null,
+     "price_min": 110,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "471f66f0-ec90-47be-8cf4-2df7315681a9",
+     "code": 906,
+     "name": {
+      "en": "Tile grouting",
+      "pl": "Fugowanie płytek",
+      "ru": "Затирка швов"
+     },
+     "unit": "m2",
+     "price_max": null,
+     "price_min": 25,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "6e4641ab-c280-4bc8-a98d-4811deb0ce6e",
+     "code": 907,
+     "name": {
+      "en": "Laying laminate flooring",
+      "pl": "Układanie paneli podłogowych",
+      "ru": "Укладка ламината"
+     },
+     "unit": "m2",
+     "price_max": null,
+     "price_min": 35,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "cf30e338-d2a1-4553-b67c-4470ee3b9edc",
+     "code": 908,
+     "name": {
+      "en": "Skirting board installation",
+      "pl": "Montaż listew przypodłogowych",
+      "ru": "Монтаж плинтусов"
+     },
+     "unit": "mb",
+     "price_max": null,
+     "price_min": 20,
+     "extra_note": {},
+     "price_from": true
+    }
+   ],
+   "description": {}
+  },
+  {
+   "id": "724df96e-fc0b-4cd5-9c2c-fde9386fb1a2",
+   "icon": "washer",
+   "name": {
+    "en": "Appliance repair",
+    "pl": "Naprawa AGD",
+    "ru": "Ремонт бытовой техники"
+   },
+   "slug": "naprawa-agd",
+   "trade": "zlota-raczka",
+   "is_test": true,
+   "services": [
+    {
+     "id": "f0566b75-4238-453b-b45c-28a46f7055fa",
+     "code": 909,
+     "name": {
+      "en": "Washing machine / dishwasher diagnosis",
+      "pl": "Diagnoza pralki / zmywarki",
+      "ru": "Диагностика стиральной / посудомоечной машины"
+     },
+     "unit": "usluga",
+     "price_max": null,
+     "price_min": 150,
+     "extra_note": {},
+     "price_from": true
+    },
+    {
+     "id": "cc3fb5f6-33ea-4091-825c-d35b407b910d",
+     "code": 910,
+     "name": {
+      "en": "Washing machine pump replacement",
+      "pl": "Wymiana pompy w pralce",
+      "ru": "Замена насоса стиральной машины"
+     },
+     "unit": "szt",
+     "price_max": null,
+     "price_min": 250,
+     "extra_note": {
+      "en": "+ cost of parts",
+      "pl": "+ koszt części",
+      "ru": "+ стоимость деталей"
+     },
+     "price_from": true
+    }
+   ],
+   "description": {}
+  }
+ ],
+ "travel_fee": 50,
+ "office_hours": {
+  "fri": [
+   "08:00",
+   "20:00"
+  ],
+  "mon": [
+   "08:00",
+   "20:00"
+  ],
+  "sat": [
+   "09:00",
+   "16:00"
+  ],
+  "sun": null,
+  "thu": [
+   "08:00",
+   "20:00"
+  ],
+  "tue": [
+   "08:00",
+   "20:00"
+  ],
+  "wed": [
+   "08:00",
+   "20:00"
+  ]
+ },
+ "callback_minutes": 15
+}

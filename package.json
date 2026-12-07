@@ -1,0 +1,38 @@
+{
+  "name": "maksikon-strona",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "data": "node tools/fetch-data.mjs",
+    "dev": "node tools/fetch-data.mjs && vite-react-ssg dev",
+    "build": "node tools/fetch-data.mjs && tsc --noEmit && vite-react-ssg build && node tools/postbuild.mjs",
+    "build:offline": "tsc --noEmit && vite-react-ssg build && node tools/postbuild.mjs",
+    "preview": "vite preview --port 4317",
+    "images": "node tools/build-images.mjs",
+    "brand": "node tools/brand-assets.mjs",
+    "qc": "node tools/qc.mjs",
+    "og": "node tools/og-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/roboto-condensed": "^5.3.1",
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^6.30.6",
+    "vite-react-ssg": "^0.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "beasties": "^0.1.0",
+    "puppeteer-core": "^26.0.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

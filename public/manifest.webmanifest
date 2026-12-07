@@ -1,0 +1,29 @@
+{
+  "name": "Maksikon — naprawy i montaż z dojazdem",
+  "short_name": "Maksikon",
+  "description": "Elektryk, hydraulik i złota rączka z dojazdem w Warszawie i okolicach.",
+  "lang": "pl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3F1EB",
+  "theme_color": "#124BF2",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

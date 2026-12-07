@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.log
+assets/photos/*.jpg
+.env*
+qc/
+.secrets
+supabase/.temp/
+*.pem
+*.key

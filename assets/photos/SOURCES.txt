@@ -1,0 +1,19 @@
+Zdjęcia stockowe na licencjach darmowych (Pexels License / Unsplash License):
+użycie komercyjne bez opłat i bez obowiązku podawania autora; bez znaków wodnych.
+Oryginały (*.jpg) nie trafiają do repo (.gitignore) — `npm run images` buduje z nich public/img/*.webp.
+Pobranie: Pexels  https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2400
+          Unsplash https://unsplash.com/photos/<id>/download
+
+hero-lampa.jpg            Pexels 7640984   https://www.pexels.com/photo/7640984/   montaż lampy w mieszkaniu
+elektryk-lampa.jpg        Pexels 4792521   https://www.pexels.com/photo/4792521/   montaż lampy sufitowej
+elektryk-gniazdka.jpg     Pexels 5691589   https://www.pexels.com/photo/5691589/   montaż gniazdek
+elektryk-rozdzielnica.jpg Pexels 5767595   https://www.pexels.com/photo/5767595/   rozdzielnica
+hydraulik-rury.jpg        Pexels 6419128   https://www.pexels.com/photo/6419128/   rury pod zlewem
+hydraulik-grzejnik.jpg    Pexels 29226620  https://www.pexels.com/photo/29226620/  podłączenie grzejnika
+raczka-mlotek.jpg         Pexels 4792525   https://www.pexels.com/photo/4792525/   drobne prace w mieszkaniu
+raczka-wiertarka.jpg      Pexels 5767926   https://www.pexels.com/photo/5767926/   wkrętarka
+malowanie-pokoj.jpg       Pexels 6474471   https://www.pexels.com/photo/6474471/   malowanie ściany
+malowanie-malarz.jpg      Pexels 5493655   https://www.pexels.com/photo/5493655/   malarz
+praca-montaz.jpg          Pexels 4981802   https://www.pexels.com/photo/4981802/   montaż w mieszkaniu
+praca-lampa.jpg           Pexels 7640978   https://www.pexels.com/photo/7640978/   fachowiec przy lampie
+narzedzia.jpg             Unsplash 8uHhcPQfyVY https://unsplash.com/photos/8uHhcPQfyVY  narzędzia na ścianie
