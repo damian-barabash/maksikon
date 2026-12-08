@@ -8,6 +8,7 @@ import type { Job } from '../content/landings'
 import { useReport } from './Layout'
 import EstimateForm from './EstimateForm'
 import { IChevron } from './icons'
+import PriceTerms from './PriceTerms'
 import { tap } from './ui'
 
 export type Crumb = { name: string; path: string }
@@ -86,6 +87,7 @@ export function Jobs({ jobs, title }: { jobs: Job[]; title: string }) {
             )
           })}
         </ul>
+        <PriceTerms />
       </div>
     </section>
   )

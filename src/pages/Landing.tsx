@@ -4,6 +4,7 @@ import { Crumbs, Jobs, PriceTable, Tip } from '../components/page-bits'
 import { AreaServed, Faq, HowItWorks, Services } from '../components/sections'
 import Seo from '../components/Seo'
 import { IArrow } from '../components/icons'
+import PriceTerms from '../components/PriceTerms'
 import { SectionHead } from '../components/ui'
 import { SITE_URL } from '../config'
 import { landingContent } from '../content/landings'
@@ -56,6 +57,7 @@ export default function Landing({ k }: { k: L }) {
               <PriceTable key={cat.slug} cat={cat} headingLevel="h3" link={<Link className="more" to={catPath(l, cat.slug)}>{t.prices.seeCategory} <IArrow size={16} /></Link>} />
             ))}
           </div>
+          <PriceTerms />
           </div>
         </div>
       </section>

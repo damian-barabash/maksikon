@@ -21,7 +21,7 @@ export const store = {
 }
 
 /** The ticket created in step 1 — kept for 3 days so a reload / return continues the same ticket. */
-export type OpenTicket = { number: string; token: string; trade: string | null; created: number; summary?: string; low?: number | null; high?: number | null; urgent?: boolean; completed?: boolean }
+export type OpenTicket = { number: string; token: string; view?: string | null; trade: string | null; created: number; summary?: string; price?: number | null; individual?: boolean; urgent?: boolean; completed?: boolean }
 const TK = 'mk.ticket'
 const TTL = 3 * 24 * 3600e3
 export function saveTicket(t: OpenTicket) {
@@ -40,3 +40,8 @@ export function patchTicket(p: Partial<OpenTicket>) {
 }
 /** last ticket number (no token) — prefill for the status page */
 export const lastNumber = () => store.get<OpenTicket>(TK)?.number ?? null
+/** private order-page link from the last ticket on this device (number + view token) */
+export const lastView = () => {
+  const t = store.get<OpenTicket>(TK)
+  return t?.view ? { n: t.number, t: t.view } : null
+}

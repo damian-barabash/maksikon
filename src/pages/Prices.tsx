@@ -4,14 +4,13 @@ import { Link } from 'react-router-dom'
 import { Crumbs, PriceTable } from '../components/page-bits'
 import EstimateForm from '../components/EstimateForm'
 import Seo from '../components/Seo'
-import { IArrow, IClose, IInfo, ISearch } from '../components/icons'
+import { IArrow, IClose, ISearch } from '../components/icons'
+import PriceTerms from '../components/PriceTerms'
 import { tap } from '../components/ui'
 import { CATEGORIES, tr } from '../data/site'
 import { useT } from '../i18n'
-import { money } from '../lib/format'
 import { catPath, P } from '../lib/paths'
 import { crumbsNode, offerCatalog } from '../lib/schema'
-import { useLive } from '../lib/site-context'
 import { SITE_URL } from '../config'
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l')
@@ -19,7 +18,6 @@ const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 export default function Prices() {
   const t = useT()
   const l = t.code
-  const live = useLive()
   const [q, setQ] = useState('')
   const n = CATEGORIES.reduce((a, c) => a + c.services.length, 0)
   const words = fold(q).split(/\s+/).filter(Boolean)
@@ -40,6 +38,7 @@ export default function Prices() {
             <Crumbs items={crumbs} />
             <h1 className="h1 split__h">{t.prices.title}</h1>
             <p className="lead split__lead">{t.prices.lead}</p>
+            <PriceTerms className="pterms--lead" />
 
             <div className="psearch">
               <label className="sr-only" htmlFor="psearch">{t.prices.search}</label>
@@ -75,7 +74,6 @@ export default function Prices() {
             </div>
 
             <div className="pnotes">
-              <p className="pnotes__travel"><IInfo size={20} /> {t.prices.travel(money(live.travel_fee ?? 50, l))}</p>
               <ul>{t.prices.notes.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
           </div>

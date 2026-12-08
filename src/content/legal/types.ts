@@ -10,7 +10,9 @@ export type LegalCtx = {
   phone: string | null
   site: string
   fee: string
+  /** small print under prices: included time, overtime, materials trip */
+  terms: string
   /** paths in the current language */
   path: { privacy: string; cookies: string; terms: string; candidates: string; status: string }
 }
-export const UPDATED = '2026-12-07'
+export const UPDATED = '2026-12-08'

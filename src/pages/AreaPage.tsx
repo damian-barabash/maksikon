@@ -4,6 +4,7 @@ import { Crumbs, Jobs, PriceTable } from '../components/page-bits'
 import { Faq, HowItWorks } from '../components/sections'
 import Seo from '../components/Seo'
 import { IArrow } from '../components/icons'
+import PriceTerms from '../components/PriceTerms'
 import { SectionHead } from '../components/ui'
 import { SITE_URL } from '../config'
 import { areaFaq, areaInfo, areaJobs, tradeWord } from '../content/areas'
@@ -41,7 +42,7 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
   const w = tradeWord[trade]
   const path = areaPath(trade, p)
   const h1 = `${w.nom} ${a.loc}`
-  const fee = money(live.travel_fee ?? 50, 'pl')
+  const fee = money(live.terms.travel_max, 'pl')
   const lc = landingContent('pl')[trade]
   const crumbs = [
     { name: t.landing.crumbsHome, path: P.home.pl },
@@ -56,7 +57,7 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
   const others = AREA_TRADES.filter((x) => x !== trade)
   const where = isWarsaw ? `${p.name}, Warszawa` : p.name
   const metaTitle = `${w.nom} ${p.name}${isWarsaw ? ' (Warszawa)' : ''} — z dojazdem, cennik | Maksikon`
-  const metaDesc = `${w.nom} ${a.loc}: ${jobs.slice(0, 3).map((j) => j.t.toLowerCase()).join(', ')}. ${isWarsaw ? `Dojazd ${fee} wliczony w wycenę.` : 'Dojeżdżamy z Warszawy.'} Opisz problem i zobacz cenę od razu.`
+  const metaDesc = `${w.nom} ${a.loc}: ${jobs.slice(0, 3).map((j) => j.t.toLowerCase()).join(', ')}. ${isWarsaw ? `Dojazd maks. ${fee}.` : 'Dojeżdżamy z Warszawy.'} Opisz problem i zobacz dokładną cenę od razu.`
   return (
     <>
       <Seo
@@ -72,12 +73,12 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
       />
       <Hero
         title={h1}
-        lead={`${INTRO_TRADE[trade](a.to)} Opisz problem — od razu pokażemy orientacyjną cenę${isWarsaw ? ' z dojazdem' : ''}.`}
+        lead={`${INTRO_TRADE[trade](a.to)} Opisz problem — od razu pokażemy cenę usługi z naszego cennika.`}
         photo={lc.photo}
         photoAlt={lc.photoAlt}
         crumbs={<Crumbs items={crumbs} />}
         formTitle={t.landing.formTitle}
-        points={[isWarsaw ? `Dojazd ${a.to} — ${fee}` : `Dojazd ${a.to}`, 'Cena orientacyjna od razu', 'Status zgłoszenia online']}
+        points={[isWarsaw ? `Dojazd ${a.to} — do ${fee}` : `Dojazd ${a.to}`, 'Dokładna cena od razu', 'Przebieg zlecenia online']}
       />
 
       <section className="section section--tight">
@@ -87,7 +88,7 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
             <p>{a.intro}</p>
             <p>
               {isWarsaw
-                ? `Do klientów ${a.loc} dojeżdżamy na co dzień. Dojazd na terenie Warszawy kosztuje ${fee} i jest już wliczony w szacunkową cenę z formularza.`
+                ? `Do klientów ${a.loc} dojeżdżamy na co dzień. Dojazd na terenie Warszawy kosztuje najwyżej ${fee} — fachowiec dolicza go do ceny usługi na koniec.`
                 : `${p.name} jest w naszym obszarze dojazdu. Koszt dojazdu spoza Warszawy potwierdzimy przez telefon, zanim fachowiec wyjedzie.`}
             </p>
           </div>
@@ -105,6 +106,7 @@ export default function AreaPage({ trade, slug }: { trade: AreaTrade; slug: stri
               <PriceTable key={c.slug} cat={c} headingLevel="h3" link={<Link className="more" to={catPath('pl', c.slug)}>{t.prices.seeCategory} <IArrow size={16} /></Link>} />
             ))}
           </div>
+          <PriceTerms />
           </div>
         </div>
       </section>

@@ -66,7 +66,7 @@ export function websiteNode(l: Locale) {
 
 const UNIT_TEXT: Record<string, string> = { szt: 'szt.', mb: 'mb', m2: 'm²', godz: 'godz.', punkt: 'punkt', usluga: 'usługa' }
 export function offerCatalog(name: string, cats: Category[], l: Locale, limit = 40) {
-  const items = cats.flatMap((c) => c.services).filter((s) => s.price_min != null).slice(0, limit)
+  const items = cats.flatMap((c) => c.services).filter((s) => s.price_min != null && s.unit !== 'wycena').slice(0, limit)
   return {
     '@type': 'OfferCatalog',
     name,
@@ -74,13 +74,12 @@ export function offerCatalog(name: string, cats: Category[], l: Locale, limit = 
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: tr(s.name, l) },
       priceCurrency: 'PLN',
-      ...(s.price_from ? {} : { price: s.price_min }),
+      price: s.price_min,
       description: priceLabel(s, l),
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
         priceCurrency: 'PLN',
-        ...(s.price_from ? { minPrice: s.price_min } : { price: s.price_min }),
-        ...(s.price_max ? { maxPrice: s.price_max } : {}),
+        price: s.price_min,
         unitText: UNIT_TEXT[s.unit] ?? s.unit,
       },
     })),

@@ -2,18 +2,17 @@ import { Link } from 'react-router-dom'
 import { PriceTable, SplitPage } from '../components/page-bits'
 import Seo from '../components/Seo'
 import { IArrow } from '../components/icons'
+import PriceTerms from '../components/PriceTerms'
 import { SITE_URL } from '../config'
 import { CATEGORIES, minPrice, tr } from '../data/site'
 import { useT } from '../i18n'
 import { money } from '../lib/format'
 import { catPath, LP, P, type Landing } from '../lib/paths'
 import { crumbsNode, offerCatalog } from '../lib/schema'
-import { useLive } from '../lib/site-context'
 
 export default function Category({ slug }: { slug: string }) {
   const t = useT()
   const l = t.code
-  const live = useLive()
   const cat = CATEGORIES.find((c) => c.slug === slug)!
   const name = tr(cat.name, l)
   const from = minPrice([cat])
@@ -43,7 +42,7 @@ export default function Category({ slug }: { slug: string }) {
         <div className="plist">
           <PriceTable cat={cat} headingLevel={false} />
         </div>
-        <p className="pnotes__travel">{t.prices.travel(money(live.travel_fee ?? 50, l))}</p>
+        <PriceTerms />
 
         <Link to={LP[landing][l]} className="tradelink">
           <span className="tradelink__txt">

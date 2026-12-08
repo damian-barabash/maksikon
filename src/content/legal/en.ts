@@ -10,7 +10,7 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
     privacy: {
       title: 'Privacy policy',
       metaDesc: 'How Maksikon processes customer personal data: controller, purposes, legal bases, recipients (including the AI pricing service), retention and your GDPR rights.',
-      updated: '7 December 2026',
+      updated: '8 December 2026',
       lead: `We respect your privacy. Below we explain in plain language what data we collect, why and for how long. ${note}`,
       sections: [
         { h: '1. Controller', body: [`The controller of your personal data is ${controller} ("Maksikon", "we").`, `For data protection matters, contact us ${contact}.`] },
@@ -28,8 +28,8 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
             {
               ul: [
                 'Receiving and handling your request, calling you, agreeing the price and time, performing the service — Art. 6(1)(b) GDPR.',
-                'Sending the request number and PIN by e-mail and providing the status page — Art. 6(1)(b) GDPR.',
-                'Automatic, approximate pricing of the description — Art. 6(1)(f) GDPR (our legitimate interest in giving quick price information). It is not a decision producing legal effects — the final price is agreed by a person on the phone.',
+                'Sending the order number and a private link by e-mail and providing the order page (progress, tradesperson, bill, photos after the job, review) — Art. 6(1)(b) GDPR.',
+                'Automatic matching of the description to price-list items and showing the price — Art. 6(1)(f) GDPR (our legitimate interest in giving quick price information). It is not a decision producing legal effects — the scope and price are confirmed by a person on the phone.',
                 'Handling complaints and establishing, pursuing or defending claims — Art. 6(1)(f) GDPR.',
                 'Invoicing and accounting — Art. 6(1)(c) GDPR (tax law obligations).',
                 'Protecting the website against spam and abuse (request limits per IP address) — Art. 6(1)(f) GDPR.',
@@ -47,7 +47,7 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
                 'the tradesperson performing the service — as needed to come and do the work (name, phone, address, description, photos, time),',
                 'Supabase Inc. — database and file hosting; data is stored in a data centre in the European Union (Ireland),',
                 'Anthropic PBC (USA) — an artificial intelligence service that matches the problem description to items from our price list; we send only the description text, without your phone number or other contact details,',
-                'Resend Inc. (USA) — e-mail delivery (request number, PIN, notifications),',
+                'Resend Inc. (USA) — e-mail delivery (order number, order link, notifications),',
                 'GitHub Inc. (USA) — website hosting; servers may log IP addresses and browser data,',
                 'our accountants and IT service providers — as needed for their work,',
                 'public authorities — where required by law.',
@@ -65,7 +65,7 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
                 'Accounting documents (e.g. invoices) — 5 years from the end of the tax year.',
                 'Requests that did not lead to a service (e.g. cancelled) — up to 12 months.',
                 'Problem descriptions cached to speed up pricing (without contact details) — up to 60 days; technical pricing logs — up to 30 days.',
-                'The status page PIN is removed from the copy of the sent e-mail after 1 day (the database keeps only an encrypted hash).',
+                'The order page link is private: it contains a random key assigned only to that order, works only for it and we do not share it with anyone but you. Do not pass it on to people who should not see the order.',
                 'Data processed on the basis of consent — until consent is withdrawn.',
               ],
             },
@@ -89,7 +89,7 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
     cookies: {
       title: 'Cookie policy',
       metaDesc: 'Which cookies and browser storage the Maksikon website uses, why, and how to change your consent settings.',
-      updated: '7 December 2026',
+      updated: '8 December 2026',
       lead: `Cookies are small files saved in your browser. Browser storage (localStorage and sessionStorage) works similarly. Below we describe what we use and why. ${note}`,
       sections: [
         { h: '1. Who is responsible', body: [`Cookies on ${c.site} are the responsibility of ${controller}.`] },
@@ -97,7 +97,7 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
           h: '2. Necessary (always on)',
           body: [
             'Without them the website and forms would not work properly. They do not require consent.',
-            { ul: ['mk.consent — remembers your cookie choices (up to 12 months),', 'mk.ticket — your request number and key, so you can finish adding details after a reload (up to 3 days),', 'mk.req.* — a draft of the request details on your device (up to 3 days),', 'mk.draft, mk.status, mk.live, mk.slots.* — temporary session data (deleted when you close the tab).'] },
+            { ul: ['mk.consent — remembers your cookie choices (up to 12 months),', 'mk.ticket — your request number and key, so you can finish adding details after a reload (up to 3 days),', 'mk.req.* — a draft of the request details on your device (up to 3 days),', 'mk.draft, mk.live2, mk.slots.* — temporary session data (deleted when you close the tab).'] },
           ],
         },
         { h: '3. Analytics (with consent)', body: ['Help us understand how the website is used, as aggregated statistics. We currently use no analytics tools; if we add any, they will run only after consent and this list will be updated.'] },
@@ -110,8 +110,8 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
 
     terms: {
       title: 'Terms of service',
-      metaDesc: 'Maksikon terms: online requests, approximate pricing, price agreed by phone, cancellation, complaints and consumer rights.',
-      updated: '7 December 2026',
+      metaDesc: 'Maksikon terms: online requests, prices from the price list, order confirmed by phone, cancellation, complaints and consumer rights.',
+      updated: '8 December 2026',
       lead: `These terms set out how to use the website and send requests. Services are performed under an agreement made by phone, as described below. ${note}`,
       sections: [
         { h: '§1. Provider', body: [`${c.site} is run by ${controller} ("Maksikon"). Contact: ${contact}.`] },
@@ -119,17 +119,18 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
           h: '§2. Electronic services',
           body: [
             'Free of charge, the website provides:',
-            { ul: ['a request form with an approximate price,', 'a page for adding request details,', 'a request status page (number + PIN),', 'a recruitment form for tradespeople.'] },
+            { ul: ['a request form showing the service price from our price list,', 'a page for adding request details,', 'an order page opened with a private link from the e-mail,', 'a recruitment form for tradespeople.'] },
             'All you need is a device with an up-to-date web browser and internet access. Providing unlawful content or other people’s data without their consent is prohibited.',
             'Electronic services are provided from opening a form until it is closed or sent. You can stop using them at any time by closing the page.',
           ],
         },
-        { h: '§3. Requests and approximate pricing', body: ['After you describe the problem, the website may show an approximate price calculated automatically from our price list (including travel). It is for information only — it is not an offer under the Polish Civil Code and is not binding.', 'Sending a request does not create a service agreement. After receiving it we call you.'] },
+        { h: '§3. Requests and price-list prices', body: ['After you describe the problem, the website may show the service price, matched automatically to an item of our price list. It is for information — it is not an offer under the Polish Civil Code, and the scope of work is confirmed by phone.', 'Sending a request does not create a service agreement. After receiving it we call you.'] },
         {
           h: '§4. Price and agreement',
           body: [
-            'We agree the final price, scope and time with you by phone before the tradesperson sets off. The service agreement is made when you confirm these terms.',
-            `The price includes labour and travel within Warsaw (${c.fee}) unless agreed otherwise. Materials and parts are not included unless expressly agreed.`,
+            'We confirm the price, scope and time with you by phone before the tradesperson sets off. The service agreement is made when you confirm these terms.',
+            `Price rules: ${c.terms}. Travel (at most ${c.fee}) is added to the service price. Materials and parts are not included unless expressly agreed.`,
+            'Working time counts from the moment the tradesperson starts work on site until it is finished. The bill (service, travel, any trip for materials and extra time) is shown on your order page.',
             'If on site the scope turns out to be different, the tradesperson will give you a new price before starting. We do not carry out extra work without your consent.',
             'Payment is due after the service — in cash or by card, unless agreed otherwise. Invoices are available on request.',
           ],
@@ -137,7 +138,7 @@ export default function en(c: LegalCtx): Record<DocKey, Doc> {
         {
           h: '§5. Cancellation and withdrawal',
           body: [
-            `You can cancel a request free of charge on the status page (${c.site}${c.path.status}) until the tradesperson sets off, or by telling us by phone or post.`,
+            `You can cancel a request free of charge on your order page (link from the e-mail, ${c.site}${c.path.status}) until the tradesperson sets off, or by telling us by phone or post.`,
             'A consumer who concluded a distance contract (by phone) may withdraw within 14 days without giving a reason. If you ask us to start work before this period ends, you pay for work done until withdrawal. Once the service is fully performed at your express request, after you acknowledged the loss of the right of withdrawal, that right expires.',
             'For urgent repairs where you call us to your home, the right of withdrawal does not apply to the urgent repair itself, only to additional services you did not request.',
           ],

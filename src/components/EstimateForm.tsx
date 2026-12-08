@@ -3,30 +3,27 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useT } from '../i18n'
 import { api, ApiError, type Estimate } from '../lib/api'
-import { ceil10, floor10, money, unitLabel } from '../lib/format'
+import { money, unitLabel } from '../lib/format'
 import { P } from '../lib/paths'
-import { useLive } from '../lib/site-context'
 import { saveTicket, store } from '../lib/storage'
 import { IAlert, IBolt, IChat } from './icons'
+import PriceTerms from './PriceTerms'
 import { Btn, CountUp, FieldMsg, LineLoader, Stepper, ease, tween, useToast } from './ui'
 
 type EstState = { s: 'idle' } | { s: 'loading' } | { s: 'done'; d: Estimate } | { s: 'error' }
 const DRAFT = 'mk.draft'
 
-/** local recompute when the client sets the unknown volume: floor10(Σ qty·min + travel) – ceil10(Σ qty·max + travel) */
-function calcRange(d: Estimate | null, qty: number | null, fee: number) {
+/** local recompute when the client sets the unknown volume: price = Σ qty × unit_price (no rounding, no travel inside) */
+function calcPrice(d: Estimate | null, qty: number | null) {
   if (!d || d.fallback || !d.items?.length) return null
-  if (!d.needs || qty == null) return d.low != null && d.high != null ? { low: d.low, high: d.high } : null
-  let lo = 0, hi = 0, any = false
+  if (!d.needs || qty == null) return d.price ?? null
+  let p = 0, any = false
   for (const i of d.items) {
-    if (i.unit_min == null) continue
+    if (i.unit_price == null) continue
     any = true
-    const q = i.code === d.needs.code ? qty : i.qty
-    lo += q * i.unit_min
-    hi += q * (i.unit_max ?? i.unit_min)
+    p += (i.code === d.needs.code ? qty : i.qty) * i.unit_price
   }
-  const tf = d.travel_fee ?? fee
-  return any ? { low: floor10(lo + tf), high: ceil10(hi + tf) } : null
+  return any ? Math.round(p) : null
 }
 
 /** "600 700 800" / "+48600700800" / "+380…" → E.164-ish string, or null when incomplete */
@@ -47,11 +44,9 @@ const prettyPhone = (v: string) => {
 export default function EstimateForm({ title, idSuffix = '' }: { title?: string; idSuffix?: string }) {
   const t = useT()
   const f = t.form
-  const live = useLive()
   const nav = useNavigate()
   const toast = useToast()
   const { hash } = useLocation()
-  const fee = live.travel_fee ?? 50
 
   const [text, setText] = useState('')
   const [phone, setPhone] = useState('')
@@ -127,7 +122,7 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
   useEffect(() => () => ctl.current?.abort(), [])
 
   const result = est.s === 'done' ? est.d : null
-  const range = useMemo(() => calcRange(result, qty, fee), [result, qty, fee])
+  const price = useMemo(() => calcPrice(result, qty), [result, qty])
 
   // "Wyceń to" buttons on landing pages put a job into the description
   useEffect(() => {
@@ -165,9 +160,9 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
     const d = latest.current
     const q = qtyRef.current
     const items = d?.items?.map((i) => ({ code: i.code, qty: d.needs && i.code === d.needs.code && q != null ? q : i.qty })) ?? []
-    const rr = calcRange(d, q, fee)
+    const pr = calcPrice(d, q)
     try {
-      const r = await api<{ number: string; token: string }>('ticket', {
+      const r = await api<{ number: string; token: string; view?: string }>('ticket', {
         description: desc,
         phone: ph,
         lang: t.code,
@@ -179,7 +174,7 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
         consent: true,
         hp,
       })
-      saveTicket({ number: r.number, token: r.token, trade: d?.trade ?? null, created: Date.now(), summary: d?.summary, low: rr?.low ?? null, high: rr?.high ?? null, urgent: !!d?.urgent })
+      saveTicket({ number: r.number, token: r.token, view: r.view ?? null, trade: d?.trade ?? null, created: Date.now(), summary: d?.summary, price: pr, individual: !!d?.individual, urgent: !!d?.urgent })
       store.del(DRAFT, true)
       toast(f.sentToast)
       nav(`${P.request[t.code]}?n=${encodeURIComponent(r.number)}`)
@@ -224,7 +219,7 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
             <LineLoader label={f.checking} />
           </motion.div>
         )}
-        {est.s === 'done' && result && (range ? (
+        {est.s === 'done' && result && (price != null ? (
           <motion.div key="res" className="est" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={tween} aria-live="polite">
             <div className="est__top">
               <span className="est__label">{f.estimate}</span>
@@ -235,9 +230,12 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
               )}
             </div>
             <p className="est__price">
-              <CountUp to={range.low} format={(n) => String(n)} />–<CountUp to={range.high} format={(n) => money(n, t.code)} />
+              <CountUp to={price} format={(n) => money(n, t.code)} />
             </p>
-            <p className="est__travel">{f.travelIncl(money(result.travel_fee ?? fee, t.code))}</p>
+            <PriceTerms
+              className="est__terms"
+              terms={{ included_min: result.included_min, hourly_rate: result.hourly_rate, step_min: result.overtime_step_min, travel_max: result.travel_fee, trip_fee: result.materials_trip_fee, trip_min: result.materials_trip_min }}
+            />
             {result.summary && <p className="est__sum">{result.summary}</p>}
             {result.urgent && <p className="est__note">{f.urgentNote}</p>}
             {result.individual && <p className="est__note">{f.individual}</p>}
@@ -278,7 +276,7 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
           </motion.div>
         )}
       </AnimatePresence>
-      {range && <p className="eform__approx">{f.approx}</p>}
+      {price != null && <p className="eform__approx">{f.approx}</p>}
 
       <div className="field">
         <label className="field__label" htmlFor={idP}>{f.phone}</label>

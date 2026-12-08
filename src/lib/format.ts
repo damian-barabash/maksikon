@@ -14,17 +14,17 @@ const UNITS: Record<Locale, Record<Unit, string>> = {
 }
 export const unitLabel = (u: Unit | string, l: Locale) => UNITS[l][u as Unit] ?? ''
 
-const FROM: Record<Locale, string> = { pl: 'od', en: 'from', ru: 'от' }
 const INDIVIDUAL: Record<Locale, string> = { pl: 'wycena indywidualna', en: 'individual quote', ru: 'индивидуальная оценка' }
-export const fromWord = (l: Locale) => FROM[l]
 
-/** "od 80 zł / szt.", "180 zł", "wycena indywidualna" */
-export function priceLabel(s: Pick<Service, 'price_min' | 'price_max' | 'price_from' | 'unit'>, l: Locale) {
+/** Exact service price (owner's price = price_min): "80 zł / szt.", "180 zł", "wycena indywidualna". Never "od" / ranges. */
+export function priceLabel(s: Pick<Service, 'price_min' | 'unit'>, l: Locale) {
   if (s.price_min == null || s.unit === 'wycena') return INDIVIDUAL[l]
   const u = unitLabel(s.unit, l)
-  const base = s.price_max != null && s.price_max > s.price_min ? `${num(s.price_min)}–${money(s.price_max, l)}` : money(s.price_min, l)
-  return `${s.price_from ? FROM[l] + ' ' : ''}${base}${u ? ` / ${u}` : ''}`
+  return `${money(s.price_min, l)}${u ? ` / ${u}` : ''}`
 }
+
+/** What the service price covers + extras (always shown small under prices). */
+export type Terms = { included_min: number; hourly_rate: number; step_min: number; travel_max: number; trip_fee: number; trip_min?: number }
 
 export const floor10 = (n: number) => Math.floor(n / 10) * 10
 export const ceil10 = (n: number) => Math.ceil(n / 10) * 10

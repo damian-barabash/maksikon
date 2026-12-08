@@ -1,15 +1,15 @@
-import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import mastersBuild from '../data/masters.json'
 import { CATEGORIES, catsOf, minPrice, SUBURBS, tr, WARSAW, type Trade } from '../data/site'
 import { useT } from '../i18n'
-import { rpc } from '../lib/api'
 import { money } from '../lib/format'
 import { AREA_TRADES, areaPath, catPath, LP, P, type AreaTrade, type Landing } from '../lib/paths'
 import { useLive } from '../lib/site-context'
 import type { QA } from '../content/faq'
 import { Flag } from './Flags'
+import { JobPhoto, l10n, MasterSheet, ratingText, Stars, useMasters, type PublicMaster } from './MasterProfile'
+import PriceTerms from './PriceTerms'
 import { IArrow, IStar } from './icons'
 import { Accordion, Photo, SectionHead, tween, tap } from './ui'
 
@@ -88,6 +88,7 @@ export function Services({ trades = ['elektryk', 'hydraulik', 'zlota-raczka', 'r
             </ul>
           </>
         )}
+        <PriceTerms className="pterms--section" />
       </div>
     </section>
   )
@@ -104,7 +105,7 @@ export function WhyUs() {
           <SectionHead id="why-h" title={t.why.title} />
           <ul className="why">
             {t.why.items.map((it, i) => {
-              const d = typeof it.d === 'function' ? it.d(money(live.travel_fee ?? 50, t.code)) : it.d
+              const d = typeof it.d === 'function' ? it.d(money(live.terms.travel_max, t.code)) : it.d
               return (
                 <li key={i} className="why__item">
                   <span className="why__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -121,128 +122,69 @@ export function WhyUs() {
 }
 
 // ───────────────────────── masters ─────────────────────────
-export type PublicMaster = {
-  id: string
-  name: string
-  avatar: string | null
-  title: Record<string, string> | string | null
-  bio: Record<string, string> | string | null
-  trades: string[]
-  qualifications: string[]
-  experience_years: number | null
-  languages: string[]
-  rating_avg: number | null
-  rating_count: number
-  jobs_done: number
-  reviews: { rating: number; comment: string; author: string | null; at: string }[]
-}
-const l10n = (v: PublicMaster['title'], l: string) => (!v ? '' : typeof v === 'string' ? v : v[l] || v.pl || '')
+export { Stars }
+export type { PublicMaster }
 
 /** Renders ONLY when there are published, verified masters (public_masters). Never ships mock data. */
 export function Masters() {
   const t = useT()
-  const [list, setList] = useState<PublicMaster[]>(mastersBuild as PublicMaster[])
-  useEffect(() => {
-    if (import.meta.env.DEV && new URLSearchParams(location.search).get('mock') === 'masters') {
-      import('../dev/mock-masters').then((m) => setList(m.MOCK_MASTERS))
-      return
-    }
-    const c = new AbortController()
-    rpc<PublicMaster[]>('public_masters', {}, c.signal).then((d) => Array.isArray(d) && setList(d)).catch(() => {})
-    return () => c.abort()
-  }, [])
+  const list = useMasters()
+  const [open, setOpen] = useState<PublicMaster | null>(null)
   if (!list.length) return null
   return (
     <section className="section" aria-labelledby="masters-h">
       <div className="wrap">
         <SectionHead id="masters-h" title={t.masters.title} lead={t.masters.lead} />
         <ul className="masters">
-          {list.map((m) => <MasterCard key={m.id} m={m} />)}
+          {list.map((m, i) => <MasterCard key={m.id} m={m} i={i} onOpen={() => setOpen(m)} />)}
         </ul>
       </div>
+      <MasterSheet m={open} onClose={() => setOpen(null)} />
     </section>
   )
 }
 
-export function Stars({ value, size = 16 }: { value: number; size?: number }) {
-  return (
-    <span className="stars" aria-hidden="true">
-      {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className="stars__s">
-          <IStar size={size} filled={false} />
-          <span className="stars__fill" style={{ width: `${Math.max(0, Math.min(1, value - i + 1)) * 100}%` }}><IStar size={size} /></span>
-        </span>
-      ))}
-    </span>
-  )
-}
-
-function MasterCard({ m }: { m: PublicMaster }) {
+function MasterCard({ m, i, onOpen }: { m: PublicMaster; i: number; onOpen: () => void }) {
   const t = useT()
-  const [open, setOpen] = useState(false)
-  const r = m.rating_avg != null && m.rating_count > 0 ? m.rating_avg.toFixed(1).replace('.', t.code === 'en' ? '.' : ',') : null
+  const r = m.rating_avg != null && m.rating_count > 0 ? ratingText(m.rating_avg, t.code) : null
+  const title = l10n(m.title, t.code)
+  const thumbs = (m.jobs ?? []).filter((j) => j.photos.length).slice(0, 4)
+  const more = (m.jobs ?? []).filter((j) => j.photos.length).length - thumbs.length
   return (
-    <li className="master">
-      <div className="master__photo">
-        {m.avatar ? <img src={m.avatar} alt={m.name} width="320" height="320" loading="lazy" /> : <span className="master__ph">{m.name.slice(0, 1)}</span>}
-        {r && (
-          <span className="master__rating" aria-label={t.masters.rating(r)}>
-            <IStar size={14} /> {r}
-          </span>
-        )}
-      </div>
-      <div className="master__body">
-        <h3 className="h3">{m.name}</h3>
-        {l10n(m.title, t.code) && <p className="master__title">{l10n(m.title, t.code)}</p>}
-        <div className="master__meta">
-          {r ? (
-            <span className="master__stars"><Stars value={m.rating_avg!} /> <span>{t.masters.reviews(m.rating_count)}</span></span>
-          ) : (
-            <span className="badge">{t.masters.newbie}</span>
+    <motion.li className="master" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ ...tween, delay: Math.min(i, 3) * 0.06 }}>
+      <motion.button type="button" className="master__open" whileTap={tap} onClick={onOpen} aria-label={t.masters.open(m.name)} aria-haspopup="dialog">
+        <span className="master__photo">
+          {m.avatar ? <img src={m.avatar} alt="" width="320" height="320" loading="lazy" /> : <span className="master__ph">{m.name.slice(0, 1)}</span>}
+          {r && (
+            <span className="master__rating" aria-label={t.masters.rating(r)}>
+              <IStar size={14} /> {r}
+            </span>
           )}
-        </div>
-        <ul className="master__facts">
-          {m.experience_years != null && m.experience_years > 0 && <li>{t.masters.years(m.experience_years)}</li>}
-          {m.jobs_done > 0 && <li>{t.masters.jobs(m.jobs_done)}</li>}
-        </ul>
-        {m.trades.length > 0 && (
-          <p className="master__trades">{m.trades.map((x) => t.trades[x] ?? x).join(' · ')}</p>
-        )}
-        {m.qualifications.length > 0 && (
-          <div className="master__row">
-            <span className="master__k">{t.masters.quals}</span>
-            <ul className="tags">{m.qualifications.map((q) => <li key={q} className="tag">{q}</li>)}</ul>
-          </div>
-        )}
-        {m.languages.length > 0 && (
-          <div className="master__row">
-            <span className="master__k">{t.masters.langs}</span>
-            <span className="flags">{m.languages.map((x) => <Flag key={x} lang={x} ui={t.code} />)}</span>
-          </div>
-        )}
-        {l10n(m.bio, t.code) && <p className="master__bio">{l10n(m.bio, t.code)}</p>}
-        {m.reviews.length > 0 && (
-          <>
-            <motion.button whileTap={tap} className="linkbtn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-              {open ? t.masters.hideReviews : `${t.masters.showReviews} (${m.reviews.length})`}
-            </motion.button>
-            <AnimatePresence initial={false}>
-              {open && (
-                <motion.ul className="reviews" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.26 }}>
-                  {m.reviews.map((rv, i) => (
-                    <li key={i} className="review">
-                      <Stars value={rv.rating} size={14} />
-                      <p>„{rv.comment}”</p>
-                      {rv.author && <span>— {rv.author}</span>}
-                    </li>
-                  ))}
-                </motion.ul>
-              )}
-            </AnimatePresence>
-          </>
-        )}
-      </div>
-    </li>
+        </span>
+        <span className="master__body">
+          <span className="h3 master__name">{m.name}</span>
+          {title && <span className="master__title">{title}</span>}
+          <span className="master__meta">
+            {r ? <span className="master__stars"><Stars value={m.rating_avg!} /> <span>{t.masters.reviews(m.rating_count)}</span></span> : <span className="badge">{t.masters.newbie}</span>}
+            {m.jobs_done > 0 && <span className="master__jobs">{t.masters.jobs(m.jobs_done)}</span>}
+          </span>
+          {m.languages.length > 0 && (
+            <span className="flags" aria-label={t.masters.langs}>{m.languages.map((x) => <Flag key={x} lang={x} ui={t.code} />)}</span>
+          )}
+          {thumbs.length > 0 && (
+            <span className="master__thumbs" aria-hidden="true">
+              {thumbs.map((j, k) => (
+                <span key={k} className="master__thumb">
+                  <JobPhoto path={j.photos[0]} alt="" />
+                  {k === thumbs.length - 1 && more > 0 && <span className="master__thumbMore">+{more}</span>}
+                </span>
+              ))}
+            </span>
+          )}
+          <span className="master__cta">{t.masters.profile} <IArrow size={16} /></span>
+        </span>
+      </motion.button>
+    </motion.li>
   )
 }
 

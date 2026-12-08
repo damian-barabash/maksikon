@@ -242,7 +242,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "a0a0d691-e57e-4a5e-b1ca-c57d05e25431",
@@ -256,7 +258,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "348422e2-9263-4133-89ea-de4fdce783de",
@@ -270,7 +274,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "35ea02c4-dc1b-4013-bf7a-ce57556b8beb",
@@ -284,7 +290,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "661f3ff2-f1e3-401a-b781-59fa3acdf382",
@@ -298,7 +306,9 @@
      "price_max": null,
      "price_min": 350,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "549813bf-7d41-421f-b851-0e25bf5eb447",
@@ -312,7 +322,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "8c10af10-890c-4461-a08c-d32703661301",
@@ -326,7 +338,9 @@
      "price_max": null,
      "price_min": 300,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "063770d4-2030-4a38-bb60-58572b3eeebf",
@@ -340,7 +354,9 @@
      "price_max": null,
      "price_min": 350,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "2da35edc-b316-4d0d-a7e9-25089701d349",
@@ -354,7 +370,9 @@
      "price_max": null,
      "price_min": 50,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "ea5fdce9-bdcb-45ce-9808-c70acd5d4f0c",
@@ -368,7 +386,9 @@
      "price_max": null,
      "price_min": 130,
      "extra_note": {},
-     "price_from": false
+     "price_from": false,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "2a27dac3-8db5-488e-b41e-fddcd75782ac",
@@ -382,7 +402,9 @@
      "price_max": null,
      "price_min": 100,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -411,7 +433,9 @@
      "price_max": null,
      "price_min": 130,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "8240542c-bbc3-49a5-b51f-c04bff430a0f",
@@ -425,7 +449,9 @@
      "price_max": null,
      "price_min": 130,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "49db0c1b-1b25-46e0-a363-b571664f5bc1",
@@ -439,7 +465,9 @@
      "price_max": null,
      "price_min": 130,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "a0ea8723-d839-43d4-8f18-e22f1d6f9f01",
@@ -453,7 +481,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "683bc804-18cb-463e-b50e-bda42bfbae20",
@@ -467,7 +497,9 @@
      "price_max": null,
      "price_min": 280,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "c116df83-2f7b-4403-a658-22205b590820",
@@ -481,7 +513,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "5b16daa9-1e8b-46e9-8702-58853b863567",
@@ -495,7 +529,9 @@
      "price_max": null,
      "price_min": 450,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "9dee5fc4-ce82-4fb1-af6c-eec5ace77845",
@@ -509,7 +545,9 @@
      "price_max": null,
      "price_min": 700,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "07735595-ab06-4d8d-b9ec-8633d8fe27d2",
@@ -523,7 +561,9 @@
      "price_max": null,
      "price_min": 900,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "7d8adad6-3335-4607-86a3-9c67b5b1b99f",
@@ -537,7 +577,9 @@
      "price_max": null,
      "price_min": 1200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "6518d910-9a23-428c-b3bb-baefdfdf88c4",
@@ -551,7 +593,9 @@
      "price_max": null,
      "price_min": 450,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "cbc77539-8bc9-4cfb-9916-9667462229c4",
@@ -565,7 +609,9 @@
      "price_max": null,
      "price_min": null,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "2cb1bff5-95a2-457d-8bc9-b2ab0aad4392",
@@ -579,7 +625,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -608,7 +656,9 @@
      "price_max": null,
      "price_min": 80,
      "extra_note": {},
-     "price_from": false
+     "price_from": false,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "f59e4e82-3456-4f68-8dc6-0f6e7f19a4b8",
@@ -622,7 +672,9 @@
      "price_max": null,
      "price_min": 60,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "3f7ccc47-71aa-4857-a39f-bb1f65ea0f4c",
@@ -636,7 +688,9 @@
      "price_max": null,
      "price_min": 90,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "4e7d488e-6519-425a-82e5-74961bf5f3c5",
@@ -650,7 +704,9 @@
      "price_max": null,
      "price_min": 65,
      "extra_note": {},
-     "price_from": false
+     "price_from": false,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "6501f9e8-ee48-4259-ad86-917405f4c9bf",
@@ -664,7 +720,9 @@
      "price_max": null,
      "price_min": 220,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "3b1a4e12-8c24-4bb8-b374-a9e64747f9b3",
@@ -678,7 +736,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "2b64921e-bdf0-4d4b-9f64-37ced85d7c44",
@@ -692,7 +752,9 @@
      "price_max": null,
      "price_min": 100,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1be374df-df48-4181-b52e-127e4d5fccfa",
@@ -706,7 +768,9 @@
      "price_max": null,
      "price_min": 100,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "5d2d0aaa-b1d9-4e5c-b0a5-dc837ba63fae",
@@ -720,7 +784,9 @@
      "price_max": null,
      "price_min": 100,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "19507614-c61a-4f15-9150-9f35012bf178",
@@ -734,7 +800,9 @@
      "price_max": null,
      "price_min": 100,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "15d4ffe4-d97c-4133-ab8b-02c715cadc3d",
@@ -748,7 +816,9 @@
      "price_max": null,
      "price_min": 140,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -777,7 +847,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "9c26db2d-7038-4741-91e6-4ab183d24ed4",
@@ -791,7 +863,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "b88ae4ae-56cf-443c-85ce-2dd193069411",
@@ -805,7 +879,9 @@
      "price_max": null,
      "price_min": 300,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -834,7 +910,9 @@
      "price_max": null,
      "price_min": 120,
      "extra_note": {},
-     "price_from": false
+     "price_from": false,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "3213e59c-8dd9-4023-8e0e-a6225f36e85d",
@@ -848,7 +926,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "8d0c200a-4356-40e9-bcf6-d903435eaf94",
@@ -862,7 +942,9 @@
      "price_max": null,
      "price_min": 120,
      "extra_note": {},
-     "price_from": false
+     "price_from": false,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "0d02608f-cb54-4539-b054-2b163723fb7b",
@@ -876,7 +958,9 @@
      "price_max": null,
      "price_min": 160,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "bd6ee138-6094-4802-9692-5e3a18092aed",
@@ -890,7 +974,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "380f06e5-c6b3-43d0-9e48-35dd6b38541f",
@@ -904,7 +990,9 @@
      "price_max": null,
      "price_min": 45,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "5bdd960e-f74a-49dd-89c1-14188408420b",
@@ -918,7 +1006,9 @@
      "price_max": null,
      "price_min": 220,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "7b0d6081-50ab-4bcd-9499-9deba14b775f",
@@ -932,7 +1022,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "f211d360-f85a-4256-abc5-256fcd2201b7",
@@ -946,7 +1038,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "89f8e76e-4bc0-484d-af5e-f82e4ead3740",
@@ -960,7 +1054,9 @@
      "price_max": null,
      "price_min": 350,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "9658bd88-94b8-4a67-90a5-c98053486c8b",
@@ -974,7 +1070,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "5212b21d-21d8-4e25-87f6-f6a0ea054ec5",
@@ -988,7 +1086,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "e7b99a60-ea17-44e9-8398-95a8aadb8510",
@@ -1002,7 +1102,9 @@
      "price_max": null,
      "price_min": 40,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "0072f9db-5c98-475f-9d45-653863fb9b96",
@@ -1016,7 +1118,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -1045,7 +1149,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "cdce6dd1-2a80-43bb-88f9-0e887e53162c",
@@ -1059,7 +1165,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "10345a35-e1b3-4394-bd39-0c6ff8f8de35",
@@ -1073,7 +1181,9 @@
      "price_max": null,
      "price_min": 220,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1d7bb9c3-e09a-431f-9ac3-00b6041c314a",
@@ -1087,7 +1197,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "abdcb75b-7564-4002-9d33-76e86be20ff2",
@@ -1101,7 +1213,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1e7c27dc-6bbd-4805-a769-3c121ceea7dc",
@@ -1115,7 +1229,9 @@
      "price_max": null,
      "price_min": 320,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "84c4887f-65ab-47a5-a7a3-617a1487a5d6",
@@ -1129,7 +1245,9 @@
      "price_max": null,
      "price_min": 500,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "9cdb888a-65dc-4ea5-80f6-aab082dd9bfc",
@@ -1143,7 +1261,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "a53a9a58-79ed-4326-93bd-a15bbba26e09",
@@ -1157,7 +1277,9 @@
      "price_max": null,
      "price_min": 280,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "db05ab47-41b2-4a77-93cf-62ab1b203ec6",
@@ -1171,7 +1293,9 @@
      "price_max": null,
      "price_min": 220,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1a2f4f82-aadb-424b-ba86-e020bf464521",
@@ -1185,7 +1309,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -1214,7 +1340,9 @@
      "price_max": null,
      "price_min": 25,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "a2f9e69c-3a7b-429a-8a4b-3b67ebe41769",
@@ -1228,7 +1356,9 @@
      "price_max": null,
      "price_min": 30,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "d2ff10e8-8819-47c7-8d1c-b18cdbca9b39",
@@ -1242,7 +1372,9 @@
      "price_max": null,
      "price_min": 40,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "e94a95da-132f-4074-9efe-835cce21c90f",
@@ -1256,7 +1388,9 @@
      "price_max": null,
      "price_min": 55,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "afc5f33e-56a9-40de-9d47-396afcc5913c",
@@ -1270,7 +1404,9 @@
      "price_max": null,
      "price_min": 65,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "2766d37b-7710-4b5e-b10a-54c90084488f",
@@ -1284,7 +1420,9 @@
      "price_max": null,
      "price_min": 35,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "964b9e1c-bec0-4367-8fb6-3dd91c16fe4f",
@@ -1298,7 +1436,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "a637a0da-63f9-4a04-9a7e-52f2676d3c20",
@@ -1312,7 +1452,9 @@
      "price_max": null,
      "price_min": 160,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "c21a09fb-5c68-476d-b40c-3b40acbd9277",
@@ -1326,7 +1468,9 @@
      "price_max": null,
      "price_min": null,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -1355,7 +1499,9 @@
      "price_max": null,
      "price_min": 400,
      "extra_note": {},
-     "price_from": false
+     "price_from": false,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1ac2d63f-1d08-425a-9571-0628c0ffebaf",
@@ -1369,7 +1515,9 @@
      "price_max": null,
      "price_min": 650,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "81abe115-301b-4425-a668-b534fdc49afa",
@@ -1383,7 +1531,9 @@
      "price_max": null,
      "price_min": 2300,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -1412,7 +1562,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "38338dd1-b833-4ac0-b3d4-a41a75672548",
@@ -1426,7 +1578,9 @@
      "price_max": null,
      "price_min": 280,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "85b8638a-459a-44d6-922c-4750f53bc536",
@@ -1440,7 +1594,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "30379ef1-03f4-4b67-8bf1-cfdccd80cc32",
@@ -1454,7 +1610,9 @@
      "price_max": null,
      "price_min": 220,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "756ccdfb-37f9-4a92-8e21-8360ec70e602",
@@ -1468,7 +1626,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "605c22e3-a68e-4134-8b28-bff31135e630",
@@ -1482,7 +1642,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "afbdbac5-6541-43bb-a7eb-097cf3f4ab35",
@@ -1496,7 +1658,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "93742e87-a540-421c-90c2-9c64b3bccdd7",
@@ -1510,7 +1674,9 @@
      "price_max": null,
      "price_min": 220,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1396e00e-100b-43c0-b3eb-d98d03bb23c6",
@@ -1524,7 +1690,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "d9061a46-e58e-4f3b-879a-35d1534f0ae4",
@@ -1538,7 +1706,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "ec49c90e-76e3-4ae6-b1f5-9b26c0906928",
@@ -1552,7 +1722,9 @@
      "price_max": null,
      "price_min": 700,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "3a68f58e-d0ff-4f76-98f3-37828515226e",
@@ -1566,7 +1738,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "727eb276-acde-43bb-a989-8f9c87f1f4ae",
@@ -1580,7 +1754,9 @@
      "price_max": null,
      "price_min": 100,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "4e5b495a-dd56-4107-ad03-059ee0a1e4f3",
@@ -1594,7 +1770,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "6d93d9e5-ed01-4d2e-ba8e-cef3acedb80a",
@@ -1608,7 +1786,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "79e1adbd-2906-4145-98b3-c5587cbedf68",
@@ -1622,7 +1802,9 @@
      "price_max": null,
      "price_min": 280,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "6e007f0c-5313-4981-8154-ca543042f6ca",
@@ -1636,7 +1818,9 @@
      "price_max": null,
      "price_min": 350,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1500d70c-3ea0-4202-86db-2807bd2d0963",
@@ -1650,7 +1834,9 @@
      "price_max": null,
      "price_min": 230,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -1679,7 +1865,9 @@
      "price_max": null,
      "price_min": 120,
      "extra_note": {},
-     "price_from": false
+     "price_from": false,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "bba387ef-0ea1-4a8e-8aaa-07e0adebf255",
@@ -1693,7 +1881,9 @@
      "price_max": null,
      "price_min": 120,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "81b605e8-9c1c-4930-99f9-5af00ab91ba9",
@@ -1711,7 +1901,9 @@
       "pl": "+ koszt części",
       "ru": "+ стоимость деталей"
      },
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1ede7045-ecee-4eee-93c8-8b4d13a735bb",
@@ -1725,7 +1917,9 @@
      "price_max": null,
      "price_min": 120,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "a005feb7-c7db-4498-a912-ac4672ff26f3",
@@ -1739,7 +1933,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "9deb2876-c61d-43d8-9f82-211a2dd89034",
@@ -1753,7 +1949,9 @@
      "price_max": null,
      "price_min": 100,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "b667dac8-d957-46ab-b017-ad4e663cc398",
@@ -1767,7 +1965,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "63eb7ec3-692c-4c33-a26c-523679b06beb",
@@ -1781,7 +1981,9 @@
      "price_max": null,
      "price_min": 200,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "ffe35ff2-df81-4cc1-9b13-9c4a64d79d18",
@@ -1795,7 +1997,9 @@
      "price_max": null,
      "price_min": 250,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "82f4779e-1813-4a70-8fa1-68856e50b8f1",
@@ -1809,7 +2013,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "1c5aae55-4e06-4390-827b-560e036aa9dd",
@@ -1823,7 +2029,9 @@
      "price_max": null,
      "price_min": 100,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "80679437-9893-4953-a267-f152fca75fef",
@@ -1837,7 +2045,9 @@
      "price_max": null,
      "price_min": 130,
      "extra_note": {},
-     "price_from": false
+     "price_from": false,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "10573497-f443-4ba1-9418-815dd04970e7",
@@ -1851,7 +2061,9 @@
      "price_max": null,
      "price_min": 140,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "a0df74ee-ddfc-4884-acf5-e51c2671b9aa",
@@ -1865,7 +2077,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "21807884-1715-4fbc-8c7a-00b042b11a1b",
@@ -1879,7 +2093,9 @@
      "price_max": null,
      "price_min": 180,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "7d8c8706-fd0f-4697-8318-7f8da16361c0",
@@ -1893,7 +2109,9 @@
      "price_max": null,
      "price_min": 90,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -1922,7 +2140,9 @@
      "price_max": null,
      "price_min": 18,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "aa9c95c6-9d42-43fe-99d3-150986ff58f4",
@@ -1936,7 +2156,9 @@
      "price_max": null,
      "price_min": 6,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "c168239d-979e-4bb3-8e39-b2a3b1ec561c",
@@ -1950,7 +2172,9 @@
      "price_max": null,
      "price_min": 30,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "c7d62b40-ca01-4011-9e10-c8cb8affc70a",
@@ -1964,7 +2188,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -1993,7 +2219,9 @@
      "price_max": null,
      "price_min": 110,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "471f66f0-ec90-47be-8cf4-2df7315681a9",
@@ -2007,7 +2235,9 @@
      "price_max": null,
      "price_min": 25,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "6e4641ab-c280-4bc8-a98d-4811deb0ce6e",
@@ -2021,7 +2251,9 @@
      "price_max": null,
      "price_min": 35,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "cf30e338-d2a1-4553-b67c-4470ee3b9edc",
@@ -2035,7 +2267,9 @@
      "price_max": null,
      "price_min": 20,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
@@ -2064,7 +2298,9 @@
      "price_max": null,
      "price_min": 150,
      "extra_note": {},
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     },
     {
      "id": "cc3fb5f6-33ea-4091-825c-d35b407b910d",
@@ -2082,13 +2318,15 @@
       "pl": "+ koszt części",
       "ru": "+ стоимость деталей"
      },
-     "price_from": true
+     "price_from": true,
+     "hourly_rate": 100,
+     "included_min": 90
     }
    ],
    "description": {}
   }
  ],
- "travel_fee": 50,
+ "travel_fee": 30,
  "office_hours": {
   "fri": [
    "08:00",
@@ -2116,5 +2354,10 @@
    "20:00"
   ]
  },
- "callback_minutes": 15
+ "callback_minutes": 15,
+ "overtime_step_min": 60,
+ "materials_trip_fee": 70,
+ "materials_trip_min": 70,
+ "default_hourly_rate": 100,
+ "default_included_min": 90
 }

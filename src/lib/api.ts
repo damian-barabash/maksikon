@@ -37,14 +37,20 @@ export async function api<T = Record<string, unknown>>(action: string, body: Rec
 }
 
 // ───────── contract types ─────────
-export type EstimateItem = { code: number; name: string; unit: string; qty: number; qty_known: boolean; unit_min: number | null; unit_max: number | null; from: boolean; extra: string | null }
+export type EstimateItem = { code: number; name: string; unit: string; qty: number; qty_known: boolean; unit_price: number | null; included_min?: number; hourly_rate?: number; extra: string | null }
 export type Estimate = {
   ok: true
   fallback: boolean
   items?: EstimateItem[]
-  low?: number | null
-  high?: number | null
+  /** exact service price (Σ qty × unit_price), no travel inside */
+  price?: number | null
+  included_min?: number
+  hourly_rate?: number
+  overtime_step_min?: number
+  /** maximum dojazd */
   travel_fee?: number
+  materials_trip_fee?: number
+  materials_trip_min?: number
   individual?: boolean
   needs?: { code: number; unit: string; question: string } | null
   urgent?: boolean
@@ -54,17 +60,42 @@ export type Estimate = {
 }
 export type SlotMaster = { id: string; public: boolean; name: string | null; avatar: string | null; title: Record<string, string> | string | null; languages: string[]; trades: string[]; rating_avg: number | null; rating_count: number; jobs_done: number }
 export type Slots = { ok: true; window_min: number; days: { date: string; slots: { start: string; end: string; masters: string[] }[] }[]; masters: SlotMaster[] }
-export type TicketStatus = {
+
+export type TicketStatusName = 'new' | 'contacted' | 'scheduled' | 'en_route' | 'in_progress' | 'done' | 'cancelled'
+/** ticket_price() breakdown (live while in_progress, final when done) */
+export type Breakdown = {
+  base: number; base_source?: string; travel: number; travel_max?: number; materials_trip: boolean; trip: number; trip_fee?: number; trip_min?: number
+  included_min: number; allowed_min: number; worked_min: number; extra_min: number; overtime_step_min: number; overtime_units: number; hourly_rate: number; overtime: number; total: number
+  method?: string; materials_client?: number
+}
+export type TicketView = {
   number: string
-  status: 'new' | 'contacted' | 'scheduled' | 'en_route' | 'in_progress' | 'done' | 'cancelled'
+  status: TicketStatusName
   urgent: boolean
   created_at: string
+  lang: string | null
   description: string
-  scheduled_at: string | null
-  agreed_price: number | null
-  estimate: { low: number | null; high: number | null } | null
+  client_name: string | null
   address: string | null
-  master: { name: string; avatar: string | null; title: Record<string, string> | string | null; rating_avg: number | null; rating_count: number } | null
+  district: string | null
+  requested_at: string | null
+  scheduled_at: string | null
+  items: { code: number; name: string; qty: number; unit: string; unit_price: number | null }[]
+  summary: string | null
+  price: number | null
+  price_source: 'agreed' | 'estimate'
+  terms: { travel_max: number; trip_fee: number; trip_min: number; included_min: number; hourly_rate: number; step_min: number }
+  work: { started_at: string | null; finished_at: string | null; materials_trip: boolean; materials_trip_at: string | null }
+  live_price: Breakdown | null
+  final_price: number | null
+  breakdown: Breakdown | null
+  after_photos: string[]
+  master: { id: string; name: string; avatar: string | null; title: Record<string, string> | string | null; phone: string | null; languages: string[] | null; rating_avg: number | null; rating_count: number; jobs_done: number; public: boolean } | null
   history: { at: string; to: string }[]
   can_cancel: boolean
+  can_review: boolean
+  review: { rating: number; comment: string | null; at: string } | null
 }
+
+/** public URL of an "after" photo (bucket job-photos is public) */
+export const jobPhotoUrl = (path: string) => (/^(https?:|\/)/.test(path) ? path : `${SUPABASE_URL}/storage/v1/object/public/job-photos/${path.split('/').map(encodeURIComponent).join('/')}`)

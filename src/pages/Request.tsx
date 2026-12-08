@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import { Flag } from '../components/Flags'
 import { Stars } from '../components/sections'
 import Seo from '../components/Seo'
-import { IAlert, IBack, ICalendar, ICamera, ICheck, IClock, IMail, IPin, IUser } from '../components/icons'
+import { IAlert, IBack, ICalendar, ICamera, ICheck, IClock, IClose, IMail, IUser } from '../components/icons'
 import { Btn, BtnLink, CheckDraw, Chip, ChipGroup, Field, SheetSelect, tween, LineLoader, Stepper, Check, YesNo } from '../components/ui'
 import { SUBURBS, WARSAW } from '../data/site'
 import { useT } from '../i18n'
@@ -14,6 +14,7 @@ import { money } from '../lib/format'
 import { resizeImage } from '../lib/image'
 import { P } from '../lib/paths'
 import { useLive } from '../lib/site-context'
+import PriceTerms from '../components/PriceTerms'
 import { loadTicket, patchTicket, store, type OpenTicket } from '../lib/storage'
 
 // ───────────────────────── local form model (mirrors `update`) ─────────────────────────
@@ -54,6 +55,8 @@ const draftKey = (n: string) => `mk.req.${n}`
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const STEPS = ['email', 'time', 'address', 'access', 'details', 'contact'] as const
+const MAX_PHOTOS = 6
+type Upload = { id: string; thumb: string; state: 'up' | 'wait' | 'err' }
 type Save = 'idle' | 'saving' | 'saved' | 'error'
 
 const warsawTime = (iso: string, l: string) => new Intl.DateTimeFormat(l, { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit' }).format(new Date(iso))
@@ -221,6 +224,68 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
     }
   }
 
+  // ── photos: resized to ≤1600 px JPEG, uploaded one by one (shared by the e-mail and details cards) ──
+  const [uploads, setUploads] = useState<Upload[]>([])
+  const [photoErr, setPhotoErr] = useState(false)
+  const queueRef = useRef<{ id: string; file: File }[]>([])
+  const running = useRef(false)
+  const [serverCount, setServerCount] = useState<number | null>(null)
+  const [batch, setBatch] = useState({ total: 0, done: 0 })
+  const pump = useCallback(async () => {
+    if (running.current) return
+    running.current = true
+    try {
+      while (queueRef.current.length) {
+        const job = queueRef.current[0]
+        setUploads((u) => u.map((x) => (x.id === job.id ? { ...x, state: 'up' } : x)))
+        try {
+          const url = await resizeImage(job.file)
+          await flush()
+          const res = (await send({ photos: [url] })) as { photos?: number } | null
+          if (res && typeof res.photos === 'number') setServerCount(res.photos)
+          const thumb = await resizeImage(job.file, 240, 60_000).catch(() => url)
+          setMeta((m) => ({ ...m, photos: [...m.photos, thumb].slice(0, MAX_PHOTOS) }))
+          setUploads((u) => u.filter((x) => x.id !== job.id))
+          setBatch((b) => ({ ...b, done: b.done + 1 }))
+        } catch {
+          setPhotoErr(true)
+          setUploads((u) => u.map((x) => (x.id === job.id ? { ...x, state: 'err' } : x)))
+        }
+        queueRef.current.shift()
+      }
+    } finally {
+      running.current = false
+    }
+  }, [flush, send])
+  const addPhotos = useCallback(async (files: FileList | null) => {
+    const list = Array.from(files ?? []).filter((f) => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name))
+    if (!list.length) return
+    setPhotoErr(false)
+    const room = MAX_PHOTOS - meta.photos.length - uploads.filter((u) => u.state !== 'err').length
+    const take = list.slice(0, Math.max(0, room))
+    const items: Upload[] = []
+    for (const file of take) {
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+      const thumb = await resizeImage(file, 240, 60_000).catch(() => '')
+      items.push({ id, thumb, state: 'wait' })
+      queueRef.current.push({ id, file })
+    }
+    setUploads((u) => [...u, ...items])
+    setBatch((b) => (running.current ? { ...b, total: b.total + items.length } : { total: items.length, done: 0 }))
+    void pump()
+  }, [meta.photos.length, uploads, pump])
+  const dropUpload = useCallback((id: string) => {
+    // only photos that are not on the server yet can be removed (waiting or failed)
+    queueRef.current = queueRef.current.filter((q, i) => i === 0 && running.current ? true : q.id !== id)
+    setUploads((u) => {
+      const it = u.find((x) => x.id === id)
+      if (it?.state === 'wait') setBatch((b) => ({ ...b, total: Math.max(b.done, b.total - 1) }))
+      return u.filter((x) => x.id !== id || x.state === 'up')
+    })
+    if (!queueRef.current.length) setPhotoErr(false)
+  }, [])
+  const photosProps = { saved: meta.photos, uploads, batch, err: photoErr, full: meta.photos.length >= MAX_PHOTOS || (serverCount ?? 0) >= MAX_PHOTOS, onAdd: addPhotos, onDrop: dropUpload }
+
   // ── description_more is APPENDED server-side → send only the new part, once, when leaving the card ──
   const saveMore = useCallback(() => {
     const cur = form.more.trim()
@@ -325,12 +390,13 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
           </div>
         </div>
         <p className="wiz__lead">{r.lead}</p>
-        {(tk.summary || tk.low != null) && (
+        {(tk.summary || tk.price != null) && (
           <div className="wiz__sum">
             <span className="wiz__sumK">{r.summary}</span>
             {tk.summary && <span className="wiz__sumT">{tk.summary}</span>}
-            {tk.low != null && tk.high != null && <span className="wiz__sumP">{money(tk.low, l)} – {money(tk.high, l)}</span>}
+            {tk.price != null && <span className="wiz__sumP">{t.form.estimate}: {money(tk.price, l)}</span>}
             {tk.urgent && <span className="badge badge--urgent">{t.form.urgent}</span>}
+            {tk.price != null && <PriceTerms className="wiz__terms" />}
           </div>
         )}
       </header>
@@ -366,11 +432,11 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
       <div className="wiz__stage">
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           <motion.div key={step} className="card wiz__card" custom={dir} variants={variants} initial="enter" animate="center" exit="exit" transition={{ duration: reduce ? 0.01 : 0.26, ease: [0.22, 1, 0.36, 1] }}>
-            {STEPS[step] === 'email' && <EmailCard form={form} set={set} meta={meta} err={emailErr} setErr={setEmailErr} busy={emailBusy} onSave={saveEmail} />}
+            {STEPS[step] === 'email' && <EmailCard form={form} set={set} meta={meta} err={emailErr} setErr={setEmailErr} busy={emailBusy} onSave={saveEmail} photos={photosProps} />}
             {STEPS[step] === 'time' && <TimeCard trade={tk.trade} form={form} set={set} />}
             {STEPS[step] === 'address' && <AddressCard form={form} set={set} />}
             {STEPS[step] === 'access' && <AccessCard d={form.details} setD={setD} />}
-            {STEPS[step] === 'details' && <DetailsCard form={form} set={set} d={form.details} setD={setD} meta={meta} setMeta={setMeta} send={send} flush={flush} onMoreBlur={saveMore} />}
+            {STEPS[step] === 'details' && <DetailsCard form={form} set={set} d={form.details} setD={setD} photos={photosProps} onMoreBlur={saveMore} />}
             {STEPS[step] === 'contact' && <ContactCard d={form.details} setD={setD} />}
           </motion.div>
         </AnimatePresence>
@@ -448,7 +514,7 @@ type SetF = <K extends keyof Form>(k: K, v: Form[K], toServer?: Record<string, u
 type SetD = <K extends keyof Details>(k: K, v: Details[K]) => void
 
 // ───────────────────────── cards ─────────────────────────
-function EmailCard({ form, set, meta, err, setErr, busy, onSave }: { form: Form; set: SetF; meta: Meta; err: boolean; setErr: (v: boolean) => void; busy: boolean; onSave: () => Promise<boolean> }) {
+function EmailCard({ form, set, meta, err, setErr, busy, onSave, photos }: { form: Form; set: SetF; meta: Meta; err: boolean; setErr: (v: boolean) => void; busy: boolean; onSave: () => Promise<boolean>; photos: PhotosProps }) {
   const t = useT()
   const e = t.req.email
   const changed = form.email.trim() && form.email.trim().toLowerCase() !== meta.sentEmail.toLowerCase()
@@ -488,8 +554,72 @@ function EmailCard({ form, set, meta, err, setErr, busy, onSave }: { form: Form;
           placeholder={e.namePh}
           maxLength={80}
         />
+        <div className="qsub">
+          <h3 className="qsub__q">{e.photos}</h3>
+          <p className="qsub__why">{e.photosWhy}</p>
+          <Photos {...photos} />
+        </div>
       </div>
     </>
+  )
+}
+
+// ───────────────────────── photos (previews, progress, remove before upload) ─────────────────────────
+type PhotosProps = { saved: string[]; uploads: Upload[]; batch: { total: number; done: number }; err: boolean; full: boolean; onAdd: (f: FileList | null) => void; onDrop: (id: string) => void }
+function Photos({ saved, uploads, batch, err, full, onAdd, onDrop }: PhotosProps) {
+  const t = useT()
+  const x = t.req.details
+  const fileRef = useRef<HTMLInputElement>(null)
+  const total = saved.length + uploads.filter((u) => u.state !== 'err').length
+  const busy = uploads.some((u) => u.state === 'up' || u.state === 'wait')
+  return (
+    <div className="photos-wrap">
+      <ul className="photos">
+        <AnimatePresence initial={false}>
+          {saved.map((p, i) => (
+            <motion.li key={`s${i}`} layout className="photos__item" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={tween}>
+              <img src={p} alt="" />
+              <motion.span className="photos__ok" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...tween, delay: 0.1 }}><ICheck size={14} /></motion.span>
+            </motion.li>
+          ))}
+          {uploads.map((u) => (
+            <motion.li key={u.id} layout className={`photos__item is-${u.state}`} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={tween}>
+              {u.thumb ? <img src={u.thumb} alt="" /> : <ICamera size={22} />}
+              {u.state === 'up' && <span className="photos__spin" aria-label={x.uploading} />}
+              {u.state !== 'up' && (
+                <motion.button type="button" whileTap={{ scale: 0.92 }} className="photos__x" onClick={() => onDrop(u.id)} aria-label={x.remove}>
+                  <IClose size={14} />
+                </motion.button>
+              )}
+              {u.state === 'err' && <span className="photos__bad"><IAlert size={16} /></span>}
+            </motion.li>
+          ))}
+        </AnimatePresence>
+        {!full && total < MAX_PHOTOS && (
+          <motion.li layout>
+            <motion.label whileTap={{ scale: 0.97 }} className="photos__add">
+              <input ref={fileRef} type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { onAdd(e.target.files); e.target.value = '' }} />
+              <ICamera size={26} />
+              <span>{x.addPhoto}</span>
+            </motion.label>
+          </motion.li>
+        )}
+      </ul>
+      <div className="photos__status" aria-live="polite">
+        {busy ? (
+          <p className="photos__progress">
+            <span className="photos__bar"><motion.span initial={{ width: 0 }} animate={{ width: `${((batch.done + 0.5) / Math.max(1, batch.total)) * 100}%` }} transition={{ duration: 0.4 }} /></span>
+            <span>{x.uploadingN(Math.min(batch.total, batch.done + 1), Math.max(1, batch.total))}</span>
+          </p>
+        ) : err ? (
+          <p className="field__err"><IAlert size={16} /> {x.photoErr}</p>
+        ) : total >= MAX_PHOTOS || full ? (
+          <p className="field__hint">{x.limit}</p>
+        ) : (
+          <p className="field__hint">{x.photoHint} · {t.req.email.photosCount(total, MAX_PHOTOS)}</p>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -750,41 +880,16 @@ function AccessCard({ d, setD }: { d: Details; setD: SetD }) {
   )
 }
 
-function DetailsCard({ form, set, d, setD, meta, setMeta, send, flush, onMoreBlur }: {
+function DetailsCard({ form, set, d, setD, photos, onMoreBlur }: {
   form: Form
   set: SetF
   d: Details
   setD: SetD
-  meta: Meta
-  setMeta: React.Dispatch<React.SetStateAction<Meta>>
-  send: (b: Record<string, unknown>) => Promise<unknown>
-  flush: () => Promise<unknown>
+  photos: PhotosProps
   onMoreBlur: () => void
 }) {
   const t = useT()
   const x = t.req.details
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState(false)
-  const fileRef = useRef<HTMLInputElement>(null)
-  const add = async (files: FileList | null) => {
-    const f = files?.[0]
-    if (!f) return
-    setErr(false)
-    setBusy(true)
-    try {
-      const url = await resizeImage(f)
-      await flush()
-      await send({ photos: [url] })
-      // keep a small preview locally (thumbnails only — the full photo is on the server)
-      const thumb = await resizeImage(f, 240, 60_000).catch(() => url)
-      setMeta((m) => ({ ...m, photos: [...m.photos, thumb].slice(0, 3) }))
-    } catch {
-      setErr(true)
-    } finally {
-      setBusy(false)
-      if (fileRef.current) fileRef.current.value = ''
-    }
-  }
   return (
     <>
       <CardHead q={x.q} why={x.why} />
@@ -797,24 +902,7 @@ function DetailsCard({ form, set, d, setD, meta, setMeta, send, flush, onMoreBlu
         </div>
         <div className="field">
           <span className="field__label">{x.photos}</span>
-          <div className="photos">
-            <AnimatePresence initial={false}>
-              {meta.photos.map((p, i) => (
-                <motion.span key={i} className="photos__item" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={tween}>
-                  <img src={p} alt="" />
-                  <span className="photos__ok"><ICheck size={14} /></span>
-                </motion.span>
-              ))}
-            </AnimatePresence>
-            {meta.photos.length < 3 && (
-              <motion.label whileTap={{ scale: 0.97 }} className={`photos__add ${busy ? 'is-busy' : ''}`}>
-                <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={(e) => void add(e.target.files)} disabled={busy} />
-                {busy ? <span className="photos__spin" aria-label={x.uploading} /> : <ICamera size={26} />}
-                <span>{busy ? x.uploading : x.addPhoto}</span>
-              </motion.label>
-            )}
-          </div>
-          <p className={err ? 'field__err' : 'field__hint'}>{err ? <><IAlert size={16} /> {x.photoErr}</> : x.photoHint}</p>
+          <Photos {...photos} />
         </div>
         <ChipGroup name="age" label={x.age} options={opts(x.ageOpts)} value={d.age_of_installation ?? ''} onChange={(v: string) => setD('age_of_installation', v || undefined)} />
         <ChipGroup name="materials" label={x.materials} options={opts(x.materialsOpts)} value={d.materials ?? ''} onChange={(v: string) => setD('materials', v || undefined)} />
@@ -865,7 +953,7 @@ function Thanks({ tk, email, onAddEmail }: { tk: OpenTicket; email: string; onAd
         <p className="lead">{cb}</p>
         <p className="thanks__num">{t.req.number}: <b>{tk.number}</b></p>
         {email ? (
-          <p className="okmsg"><IMail size={18} /> {th.pin(email)}</p>
+          <p className="okmsg"><IMail size={18} /> {th.link(email)}</p>
         ) : (
           <div className="nudge">
             <span className="nudge__ico"><IMail size={20} /></span>
@@ -886,7 +974,7 @@ function Thanks({ tk, email, onAddEmail }: { tk: OpenTicket; email: string; onAd
         </ol>
       </div>
       <div className="req__btns">
-        <BtnLink to={`${P.status[l]}?n=${encodeURIComponent(tk.number)}`} variant="dark" icon={<IPin size={18} />}>{th.status}</BtnLink>
+        <BtnLink to={`${P.status[l]}?n=${encodeURIComponent(tk.number)}${tk.view ? `&t=${encodeURIComponent(tk.view)}` : ''}`} variant="primary" size="lg" iconEnd>{th.status}</BtnLink>
         <BtnLink to={P.home[l]} variant="light">{th.newReq}</BtnLink>
       </div>
     </motion.div>

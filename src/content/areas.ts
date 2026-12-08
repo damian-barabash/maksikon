@@ -167,7 +167,7 @@ export function areaFaq(trade: AreaTrade, name: string, a: AreaInfo, isWarsaw: b
     {
       q: `Czy ${w.nom.toLowerCase()} dojedzie ${a.to}?`,
       a: isWarsaw
-        ? `Tak, ${name} to jedna z dzielnic, do których dojeżdżamy na co dzień. Dojazd w Warszawie kosztuje ${feeText} i jest już wliczony w szacunkową cenę z formularza.`
+        ? `Tak, ${name} to jedna z dzielnic, do których dojeżdżamy na co dzień. Dojazd w Warszawie kosztuje najwyżej ${feeText} i jest doliczany do ceny usługi.`
         : `Tak, ${name} jest w naszym obszarze dojazdu. Koszt dojazdu poza Warszawę potwierdzimy przez telefon, zanim fachowiec wyjedzie.`,
     },
     { q: `Jak szybko przyjedzie ${w.gen === 'złotej rączki' ? 'złota rączka' : w.gen.replace(/a$/, '')}?`, a: 'Termin ustalamy podczas rozmowy — zależy od dostępności fachowców w okolicy. W formularzu możesz wybrać dogodne okno przyjazdu, a pilne awarie zaznacz w opisie.' },

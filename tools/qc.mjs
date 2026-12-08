@@ -11,7 +11,7 @@ mkdirSync(OUT, { recursive: true })
 const SHOTS = [
   ['pl-home', '/'], ['en-home', '/en/'], ['ru-home', '/ru/'],
   ['pl-elektryk', '/elektryk-warszawa/'], ['en-plumber', '/en/plumber-warsaw/'], ['ru-master', '/ru/master-na-chas-varshava/'],
-  ['pl-cennik', '/cennik/'], ['pl-area', '/hydraulik-warszawa/mokotow/'], ['pl-status', '/status/'], ['pl-praca', '/praca/'], ['ru-praca', '/ru/rabota/'], ['pl-privacy', '/polityka-prywatnosci/'],
+  ['pl-cennik', '/cennik/'], ['pl-area', '/hydraulik-warszawa/mokotow/'], ['pl-status', '/status/'], ['pl-order', '/status/?n=MK-2612-0001&t=3d24e976e82f401ad16a81cf0dc1fa62'], ['ru-order', '/ru/status/?n=MK-2612-0001&t=3d24e976e82f401ad16a81cf0dc1fa62'], ['pl-praca', '/praca/'], ['ru-praca', '/ru/rabota/'], ['pl-privacy', '/polityka-prywatnosci/'],
 ]
 const OVERFLOW = [
   '/', '/en/', '/ru/', '/cennik/', '/en/prices/', '/ru/ceny/', '/cennik/oswietlenie/', '/elektryk-warszawa/', '/hydraulik-warszawa/', '/zlota-raczka-warszawa/', '/remont-warszawa/', '/malowanie-warszawa/',

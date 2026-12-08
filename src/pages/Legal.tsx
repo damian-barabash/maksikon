@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Crumbs } from '../components/page-bits'
 import Seo from '../components/Seo'
+import { termsText } from '../components/PriceTerms'
 import { openCookieSettings } from '../components/Cookies'
 import { Btn } from '../components/ui'
 import { SITE_URL } from '../config'
@@ -31,7 +32,8 @@ export default function Legal({ doc }: { doc: DocKey }) {
     email: live.email,
     phone: live.phone,
     site: SITE_URL.replace(/^https?:\/\//, ''),
-    fee: money(live.travel_fee ?? 50, l),
+    fee: money(live.terms.travel_max, l),
+    terms: termsText(t, live.terms),
     path: { privacy: P.privacy[l], cookies: P.cookies[l], terms: P.terms[l], candidates: P.candidates[l], status: P.status[l] },
   }
   const all = DOCS[l](ctx)

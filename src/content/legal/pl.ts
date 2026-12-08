@@ -9,7 +9,7 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
     privacy: {
       title: 'Polityka prywatności',
       metaDesc: 'Jak Maksikon przetwarza dane osobowe klientów: administrator, cele, podstawy prawne, odbiorcy (w tym usługa AI do wyceny), okres przechowywania i Twoje prawa (RODO).',
-      updated: '7 grudnia 2026 r.',
+      updated: '8 grudnia 2026 r.',
       lead: 'Szanujemy Twoją prywatność. Poniżej wyjaśniamy prostym językiem, jakie dane zbieramy, po co i jak długo je przechowujemy.',
       sections: [
         { h: '1. Administrator danych', body: [`Administratorem Twoich danych osobowych jest ${controller} (dalej: „Maksikon”, „my”).`, `W sprawach dotyczących danych osobowych możesz skontaktować się z nami ${contact}.`] },
@@ -27,8 +27,8 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
             {
               ul: [
                 'Przyjęcie i obsługa zgłoszenia, kontakt telefoniczny, ustalenie ceny i terminu, wykonanie usługi — art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy i jej wykonanie).',
-                'Wysłanie e-maila z numerem zgłoszenia i PIN-em oraz udostępnienie strony statusu — art. 6 ust. 1 lit. b RODO.',
-                'Automatyczna, orientacyjna wycena opisu usterki — art. 6 ust. 1 lit. f RODO (nasz prawnie uzasadniony interes: szybka informacja o cenie). Wycena nie jest decyzją wywołującą skutki prawne — ostateczną cenę ustala człowiek przez telefon.',
+                'Wysłanie e-maila z numerem zlecenia i prywatnym linkiem oraz udostępnienie strony zlecenia (przebieg, fachowiec, rozliczenie, zdjęcia po wykonaniu, opinia) — art. 6 ust. 1 lit. b RODO.',
+                'Automatyczne dopasowanie opisu usterki do pozycji cennika i pokazanie ceny — art. 6 ust. 1 lit. f RODO (nasz prawnie uzasadniony interes: szybka informacja o cenie). Nie jest to decyzja wywołująca skutki prawne — zakres i cenę potwierdza człowiek przez telefon.',
                 'Rozpatrywanie reklamacji, ustalenie i dochodzenie roszczeń oraz obrona przed nimi — art. 6 ust. 1 lit. f RODO.',
                 'Wystawianie faktur i prowadzenie księgowości — art. 6 ust. 1 lit. c RODO (obowiązki z przepisów podatkowych).',
                 'Ochrona strony przed spamem i nadużyciami (limity zgłoszeń z jednego adresu IP) — art. 6 ust. 1 lit. f RODO.',
@@ -45,8 +45,8 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
               ul: [
                 'fachowiec, który wykona usługę — w zakresie potrzebnym do przyjazdu i wykonania pracy (imię, telefon, adres, opis, zdjęcia, termin),',
                 'Supabase Inc. — hosting bazy danych i plików; dane przechowywane są w centrum danych w Unii Europejskiej (Irlandia),',
-                'Anthropic PBC (USA) — usługa sztucznej inteligencji, która na podstawie samego opisu usterki dobiera pozycje z naszego cennika do orientacyjnej wyceny; do Anthropic przekazujemy tylko treść opisu, bez numeru telefonu i innych danych kontaktowych,',
-                'Resend Inc. (USA) — wysyłka e-maili (numer zgłoszenia, PIN, powiadomienia),',
+                'Anthropic PBC (USA) — usługa sztucznej inteligencji, która na podstawie samego opisu usterki dobiera pozycje z naszego cennika; do Anthropic przekazujemy tylko treść opisu, bez numeru telefonu i innych danych kontaktowych,',
+                'Resend Inc. (USA) — wysyłka e-maili (numer zlecenia, link do zlecenia, powiadomienia),',
                 'GitHub Inc. (USA) — hosting plików strony; serwery mogą rejestrować adres IP i dane przeglądarki w logach technicznych,',
                 'biuro rachunkowe i podmioty świadczące nam usługi IT — w zakresie niezbędnym do ich pracy,',
                 'organy publiczne — gdy wymagają tego przepisy prawa.',
@@ -64,7 +64,7 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
                 'Dokumenty księgowe (np. faktury) — 5 lat od końca roku podatkowego.',
                 'Zgłoszenia, które nie doszły do skutku (np. anulowane) — do 12 miesięcy.',
                 'Opisy usterek zapisane do przyspieszenia wyceny (bez danych kontaktowych) — do 60 dni; techniczne logi wycen — do 30 dni.',
-                'PIN do strony statusu jest usuwany z kopii wysłanego e-maila po 1 dniu (w bazie przechowujemy tylko jego zaszyfrowany skrót).',
+                'Link do strony zlecenia jest prywatny: zawiera losowy klucz przypisany tylko do tego zlecenia, działa wyłącznie dla niego i nie udostępniamy go nikomu poza Tobą. Nie przekazuj go osobom, które nie powinny widzieć zlecenia.',
                 'Dane przetwarzane na podstawie zgody — do jej wycofania.',
               ],
             },
@@ -88,7 +88,7 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
     cookies: {
       title: 'Polityka cookies',
       metaDesc: 'Jakich plików cookies i pamięci przeglądarki używa strona Maksikon, po co i jak zmienić ustawienia zgody.',
-      updated: '7 grudnia 2026 r.',
+      updated: '8 grudnia 2026 r.',
       lead: 'Cookies to małe pliki zapisywane w przeglądarce. Podobnie działa pamięć przeglądarki (localStorage i sessionStorage). Poniżej opisujemy, czego i po co używamy.',
       sections: [
         { h: '1. Kto odpowiada za cookies', body: [`Za pliki cookies na stronie ${c.site} odpowiada ${controller}.`] },
@@ -101,7 +101,7 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
                 'mk.consent — zapamiętanie Twoich wyborów dotyczących cookies (do 12 miesięcy),',
                 'mk.ticket — numer i klucz Twojego zgłoszenia, żebyś mógł dokończyć dodawanie szczegółów po odświeżeniu strony (do 3 dni),',
                 'mk.req.* — szkic szczegółów zgłoszenia na Twoim urządzeniu (do 3 dni),',
-                'mk.draft, mk.status, mk.live, mk.slots.* — tymczasowe dane w pamięci sesji (usuwane po zamknięciu karty).',
+                'mk.draft, mk.live2, mk.slots.* — tymczasowe dane w pamięci sesji (usuwane po zamknięciu karty).',
               ],
             },
           ],
@@ -116,8 +116,8 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
 
     terms: {
       title: 'Regulamin',
-      metaDesc: 'Regulamin serwisu Maksikon: zgłoszenia online, orientacyjna wycena, ustalanie ceny przez telefon, anulowanie, reklamacje i prawa konsumenta.',
-      updated: '7 grudnia 2026 r.',
+      metaDesc: 'Regulamin serwisu Maksikon: zgłoszenia online, ceny z cennika, potwierdzanie zlecenia przez telefon, anulowanie, reklamacje i prawa konsumenta.',
+      updated: '8 grudnia 2026 r.',
       lead: 'Regulamin określa zasady korzystania ze strony i składania zgłoszeń. Usługi wykonywane są na podstawie umowy zawieranej przez telefon, zgodnie z poniższymi zasadami.',
       sections: [
         { h: '§1. Usługodawca', body: [`Serwis ${c.site} prowadzi ${controller} (dalej: „Maksikon”). Kontakt: ${contact}.`] },
@@ -125,23 +125,24 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
           h: '§2. Usługi elektroniczne',
           body: [
             'Na stronie udostępniamy bezpłatnie:',
-            { ul: ['formularz zgłoszenia usterki wraz z orientacyjną wyceną,', 'stronę dodawania szczegółów zgłoszenia,', 'stronę statusu zgłoszenia (numer + PIN),', 'formularz rekrutacyjny dla fachowców.'] },
+            { ul: ['formularz zgłoszenia usterki wraz z ceną usługi z cennika,', 'stronę dodawania szczegółów zgłoszenia,', 'stronę zlecenia dostępną przez prywatny link z e-maila,', 'formularz rekrutacyjny dla fachowców.'] },
             'Do korzystania wystarczy urządzenie z aktualną przeglądarką internetową i dostępem do internetu. Zabronione jest podawanie treści bezprawnych oraz cudzych danych bez zgody.',
             'Usługi elektroniczne świadczymy od chwili otwarcia formularza do jego zamknięcia lub wysłania. Możesz z nich zrezygnować w każdej chwili, zamykając stronę.',
           ],
         },
         {
-          h: '§3. Zgłoszenie i orientacyjna wycena',
+          h: '§3. Zgłoszenie i cena z cennika',
           body: [
-            'Po opisaniu usterki strona może pokazać orientacyjną cenę wyliczoną automatycznie z naszego cennika (z dojazdem). Wycena ma charakter wyłącznie informacyjny — nie jest ofertą w rozumieniu Kodeksu cywilnego i nie wiąże stron.',
+            'Po opisaniu usterki strona może pokazać cenę usługi, dopasowaną automatycznie do pozycji naszego cennika. Ma ona charakter informacyjny — nie jest ofertą w rozumieniu Kodeksu cywilnego, a zakres prac potwierdzamy przez telefon.',
             'Wysłanie zgłoszenia nie oznacza zawarcia umowy o wykonanie usługi. Po otrzymaniu zgłoszenia kontaktujemy się telefonicznie.',
           ],
         },
         {
           h: '§4. Ustalenie ceny i zawarcie umowy',
           body: [
-            'Ostateczną cenę, zakres prac i termin ustalamy z Tobą przez telefon, zanim fachowiec wyjedzie. Umowa o wykonanie usługi zostaje zawarta, gdy potwierdzisz te ustalenia.',
-            `Cena obejmuje robociznę i dojazd na terenie Warszawy (${c.fee}), chyba że ustalimy inaczej. Materiały i części nie są wliczone, jeśli nie ustalono tego wprost.`,
+            'Cenę, zakres prac i termin potwierdzamy z Tobą przez telefon, zanim fachowiec wyjedzie. Umowa o wykonanie usługi zostaje zawarta, gdy potwierdzisz te ustalenia.',
+            `Zasady ceny: ${c.terms}. Dojazd (najwyżej ${c.fee}) doliczamy do ceny usługi. Materiały i części nie są wliczone, jeśli nie ustalono tego wprost.`,
+            'Czas pracy liczy się od chwili, gdy fachowiec na miejscu rozpocznie pracę, do jej zakończenia. Rozliczenie (usługa, dojazd, ewentualny wyjazd po materiały i dodatkowy czas) widzisz na stronie zlecenia.',
             'Jeśli na miejscu okaże się, że zakres prac jest inny niż opisany, fachowiec przedstawi nową cenę przed rozpoczęciem pracy. Bez Twojej zgody nie wykonujemy dodatkowych prac.',
             'Płatność następuje po wykonaniu usługi — gotówką lub kartą, chyba że ustalimy inaczej. Na życzenie wystawiamy fakturę.',
           ],
@@ -149,7 +150,7 @@ export default function pl(c: LegalCtx): Record<DocKey, Doc> {
         {
           h: '§5. Anulowanie i odstąpienie od umowy',
           body: [
-            `Zgłoszenie możesz bezpłatnie anulować na stronie statusu (${c.site}${c.path.status}) do czasu wyjazdu fachowca albo informując nas telefonicznie lub listownie.`,
+            `Zgłoszenie możesz bezpłatnie anulować na stronie zlecenia (link z e-maila, ${c.site}${c.path.status}) do czasu wyjazdu fachowca albo informując nas telefonicznie lub listownie.`,
             'Konsument, który zawarł umowę na odległość (przez telefon), może od niej odstąpić w terminie 14 dni bez podania przyczyny. Jeśli prosisz o rozpoczęcie pracy przed upływem tego terminu, zapłacisz za prace wykonane do chwili odstąpienia. Po pełnym wykonaniu usługi na Twoje wyraźne żądanie, gdy przyjąłeś do wiadomości utratę prawa odstąpienia, prawo to wygasa (art. 38 ust. 1 pkt 1 ustawy o prawach konsumenta).',
             'Przy naprawach pilnych, gdy sam wzywasz nas do domu w celu naprawy, prawo odstąpienia nie dotyczy dodatkowych usług, o które nie prosiłeś (art. 38 ust. 1 pkt 8 ustawy o prawach konsumenta).',
           ],
