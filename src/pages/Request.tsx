@@ -15,7 +15,7 @@ import { resizeImage } from '../lib/image'
 import { P } from '../lib/paths'
 import { useLive } from '../lib/site-context'
 import PriceTerms from '../components/PriceTerms'
-import { loadTicket, patchTicket, store, type OpenTicket } from '../lib/storage'
+import { draftKey, loadTicket, patchTicket, rememberEmail, store, type OpenTicket } from '../lib/storage'
 
 // ───────────────────────── local form model (mirrors `update`) ─────────────────────────
 type Details = {
@@ -51,7 +51,6 @@ type Form = {
 }
 const EMPTY: Form = { email: '', client_name: '', city: '', other_city: '', district: '', street: '', postal_code: '', requested_at: '', preferred_master_id: '', time_chips: [], time_other: '', more: '', details: {} }
 type Meta = { step: number; sentEmail: string; sentMore: string; photos: string[] }
-const draftKey = (n: string) => `mk.req.${n}`
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const STEPS = ['email', 'time', 'address', 'access', 'details', 'contact'] as const
@@ -108,9 +107,10 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
   const l = t.code
   const reduce = useReducedMotion()
 
-  const saved = useMemo(() => store.get<{ form: Form; meta: Meta }>(draftKey(tk.number)), [tk.number])
-  const [form, setForm] = useState<Form>({ ...EMPTY, ...saved?.form, details: { ...saved?.form?.details } })
-  const [meta, setMeta] = useState<Meta>(saved?.meta ?? { step: 0, sentEmail: '', sentMore: '', photos: [] })
+  const saved = useMemo(() => store.get<{ form: Form; meta: Meta }>(draftKey(tk)), [tk.number, tk.token]) // eslint-disable-line react-hooks/exhaustive-deps
+  // a new order always starts at step 1 with an empty form; only a remembered e-mail is pre-filled (already on the ticket)
+  const [form, setForm] = useState<Form>({ ...EMPTY, ...(tk.email ? { email: tk.email } : {}), ...saved?.form, details: { ...saved?.form?.details } })
+  const [meta, setMeta] = useState<Meta>(saved?.meta ?? { step: 0, sentEmail: tk.email ?? '', sentMore: '', photos: [] })
   const [dir, setDir] = useState(1)
   const [save, setSave] = useState<Save>('idle')
   const [blocked, setBlocked] = useState<'locked' | 'denied' | null>(null)
@@ -121,8 +121,8 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
 
   // persist locally — a reload or coming back later continues where the client stopped
   useEffect(() => {
-    store.set(draftKey(tk.number), { form, meta })
-  }, [form, meta, tk.number])
+    store.set(draftKey(tk), { form, meta })
+  }, [form, meta, tk.number, tk.token]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── autosave: accumulate a patch, send it after ~800 ms of quiet ──
   const patch = useRef<Record<string, unknown>>({})
@@ -214,6 +214,7 @@ function Wizard({ tk, onTicket }: { tk: OpenTicket; onTicket: (t: OpenTicket) =>
       await flush()
       const res = await send({ email: e, ...(form.client_name.trim() ? { client_name: form.client_name.trim() } : {}) })
       setMeta((m) => ({ ...m, sentEmail: e }))
+      rememberEmail(tk.phone, e)
       void res
       return true
     } catch (err) {

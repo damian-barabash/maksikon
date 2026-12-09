@@ -5,7 +5,7 @@ import { useT } from '../i18n'
 import { api, ApiError, type Estimate } from '../lib/api'
 import { money, unitLabel } from '../lib/format'
 import { P } from '../lib/paths'
-import { saveTicket, store } from '../lib/storage'
+import { emailForPhone, startTicket, store } from '../lib/storage'
 import { IAlert, IBolt, IChat } from './icons'
 import PriceTerms from './PriceTerms'
 import { Btn, CountUp, FieldMsg, LineLoader, Stepper, ease, tween, useToast } from './ui'
@@ -161,6 +161,8 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
     const q = qtyRef.current
     const items = d?.items?.map((i) => ({ code: i.code, qty: d.needs && i.code === d.needs.code && q != null ? q : i.qty })) ?? []
     const pr = calcPrice(d, q)
+    // same phone as the last order on this device → only the e-mail is carried over (editable on the next page)
+    const knownEmail = emailForPhone(ph!)
     try {
       const r = await api<{ number: string; token: string; view?: string }>('ticket', {
         description: desc,
@@ -172,9 +174,10 @@ export default function EstimateForm({ title, idSuffix = '' }: { title?: string;
         summary: d?.summary ?? null,
         // acceptance of the Terms / Privacy Policy is given by sending (notice under the button)
         consent: true,
+        ...(knownEmail ? { email: knownEmail } : {}),
         hp,
       })
-      saveTicket({ number: r.number, token: r.token, view: r.view ?? null, trade: d?.trade ?? null, created: Date.now(), summary: d?.summary, price: pr, individual: !!d?.individual, urgent: !!d?.urgent })
+      startTicket({ number: r.number, token: r.token, view: r.view ?? null, phone: ph!, email: knownEmail, trade: d?.trade ?? null, created: Date.now(), summary: d?.summary, price: pr, individual: !!d?.individual, urgent: !!d?.urgent })
       store.del(DRAFT, true)
       toast(f.sentToast)
       nav(`${P.request[t.code]}?n=${encodeURIComponent(r.number)}`)

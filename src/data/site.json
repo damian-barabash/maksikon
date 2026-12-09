@@ -359,22 +359,6 @@
      "included_min": 90
     },
     {
-     "id": "2da35edc-b316-4d0d-a7e9-25089701d349",
-     "code": 9,
-     "name": {
-      "en": "Electrician call-out (Warsaw)",
-      "pl": "Dojazd elektryka (Warszawa)",
-      "ru": "Выезд электрика (Варшава)"
-     },
-     "unit": "usluga",
-     "price_max": null,
-     "price_min": 50,
-     "extra_note": {},
-     "price_from": true,
-     "hourly_rate": 100,
-     "included_min": 90
-    },
-    {
      "id": "ea5fdce9-bdcb-45ce-9808-c70acd5d4f0c",
      "code": 10,
      "name": {
@@ -1881,26 +1865,6 @@
      "price_max": null,
      "price_min": 120,
      "extra_note": {},
-     "price_from": true,
-     "hourly_rate": 100,
-     "included_min": 90
-    },
-    {
-     "id": "81b605e8-9c1c-4930-99f9-5af00ab91ba9",
-     "code": 96,
-     "name": {
-      "en": "Buying parts incl. trip to the shop",
-      "pl": "Zakup części z dojazdem do sklepu",
-      "ru": "Покупка деталей с поездкой в магазин"
-     },
-     "unit": "usluga",
-     "price_max": null,
-     "price_min": 60,
-     "extra_note": {
-      "en": "+ cost of parts",
-      "pl": "+ koszt części",
-      "ru": "+ стоимость деталей"
-     },
      "price_from": true,
      "hourly_rate": 100,
      "included_min": 90
